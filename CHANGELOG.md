@@ -30,6 +30,6 @@
 - **Did:** Added city suggestions and a search flow with a metric/imperial selector. The selected city and units now flow into `WeatherCard`, which displays that city's temperature and weather description. Extracted search and weather fetching logic into hooks; both geocoding and weather requests use effect cleanup.
 - **Options considered:** The earlier plan was to connect `WeatherCard` to the selected city after implementing search. The commit uses props to pass the selected city's coordinates, name, and units. For the custom-hook boundary, the options, criteria, and reading were not discussed.
 - **Decision & justification:** Connected the card to search because, as the student explained, it should be updated after the search bar is implemented. Unresolved (not student's call): custom hooks were added, but the student was not asked to choose which logic to extract or explain why.
-- **Concepts explained:** `useEffect` cleanup can cancel an in-flight request when its inputs change or its component unmounts.
+- **Concepts explained:** `useEffect` cleanup can cancel an in-flight request when its inputs change or its component unmounts. The request key prevents weather for an earlier city or unit selection from being shown as the current result while the next request loads.
 - **TODO:** Decide and log the custom-hook boundary with options, criteria, and the relevant `docs/hooks.md` → **Custom Hooks** reading. The previous TODO to connect the card to searched city and units is addressed by this commit.
-- **Skills used:** /review
+- **Skills used:** /review, /defend
