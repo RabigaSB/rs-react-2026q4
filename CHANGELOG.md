@@ -8,3 +8,28 @@
 - **Concepts explained:** Effect cleanup can cancel or prevent stale asynchronous work from updating component state.
 - **TODO:** Connect the card to searched city and selected units.
 - **Skills used:** /review
+
+## 2026-12-11 — Styling approach
+
+- **Did:** Chose a styling approach for the existing components; CSS changes are still to be implemented.
+- **Options considered:** Plain CSS was chosen; other styling approaches were not discussed.
+- **Decision & justification:** Use plain CSS because the design will be simple.
+- **Concepts explained:** None.
+- **TODO:** Implement styles for the existing components.
+
+## 2026-12-11 — Custom-hook rationale
+
+- **Did:** Recorded the reasoning for separating search and weather logic into custom hooks; the earlier custom-hook decision is now justified.
+- **Options considered:** Keep state, effects, fetching, and interaction handling in the UI components, or extract reusable logic into custom hooks. Consider the project’s 50-line limit, component responsibilities, and maintainability. Reading: `docs/hooks.md` → **Custom Hooks**.
+- **Decision & justification:** I added custom hooks mainly because of the 50-line limit. They separate logic from the UI, so components do not have to manage state, search cities, fetch data, handle interactions, and render everything together. React does not require custom hooks, but I find them useful when a component has many states and effects and I want it to focus on rendering.
+- **Concepts explained:** Custom hooks are optional; they can group stateful logic and keep component rendering code focused.
+- **TODO:** None for this decision.
+
+## 2026-12-11 — City search and selected weather
+
+- **Did:** Added city suggestions and a search flow with a metric/imperial selector. The selected city and units now flow into `WeatherCard`, which displays that city's temperature and weather description. Extracted search and weather fetching logic into hooks; both geocoding and weather requests use effect cleanup.
+- **Options considered:** The earlier plan was to connect `WeatherCard` to the selected city after implementing search. The commit uses props to pass the selected city's coordinates, name, and units. For the custom-hook boundary, the options, criteria, and reading were not discussed.
+- **Decision & justification:** Connected the card to search because, as the student explained, it should be updated after the search bar is implemented. Unresolved (not student's call): custom hooks were added, but the student was not asked to choose which logic to extract or explain why.
+- **Concepts explained:** `useEffect` cleanup can cancel an in-flight request when its inputs change or its component unmounts.
+- **TODO:** Decide and log the custom-hook boundary with options, criteria, and the relevant `docs/hooks.md` → **Custom Hooks** reading. The previous TODO to connect the card to searched city and units is addressed by this commit.
+- **Skills used:** /review
