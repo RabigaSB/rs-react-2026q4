@@ -6,3 +6,5 @@ export interface WeatherData {
     wind_speed_10m: number;
   };
 }
+
+export type Units = 'metric' | 'imperial';

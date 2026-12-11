@@ -7,18 +7,35 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 
-import WeatherCard from './components/WeatherCard';
+import { useState } from 'react';
+import WeatherCard from './components/WeatherCard/WeatherCard';
+import SearchBar from './components/SearchBar/SearchBar';
+import type { Units } from './types/weather';
+import type { City } from './types/city';
 
 export function App() {
+  const [selectedCity, setSelectedCity] = useState<City | null>(null);
+  const [units, setUnits] = useState<Units>('metric');
+
+  function handleSearch(city: City, selectedUnits: Units) {
+    setSelectedCity(city);
+    setUnits(selectedUnits);
+  }
+
   return (
     <main>
-      <WeatherCard />
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <h1>Weather Dashboard</h1>
+
+      <SearchBar onSearch={handleSearch} />
+
+      {selectedCity && (
+        <WeatherCard
+          latitude={selectedCity.latitude}
+          longitude={selectedCity.longitude}
+          units={units}
+          cityName={selectedCity.name}
+        />
+      )}
     </main>
   );
 }

@@ -1,13 +1,18 @@
+import type { Units } from '../types/weather';
+
 const weatherURL = 'https://api.open-meteo.com/v1/forecast';
 
 export async function getWeather(
-  latitude: number = 51.1694,
-  longitude: number = 71.4491,
+  latitude: number,
+  longitude: number,
+  units: Units,
   signal?: AbortSignal,
 ) {
   const params = new URLSearchParams({
     latitude: String(latitude),
     longitude: String(longitude),
+    temperature_unit: units === 'imperial' ? 'fahrenheit' : 'celsius',
+    wind_speed_unit: units === 'imperial' ? 'mph' : 'kmh',
     current: [
       'temperature_2m',
       'relative_humidity_2m',
@@ -30,7 +35,5 @@ export async function getWeather(
     throw new Error(`Weather API error: ${response.status}`);
   }
 
-  const data = await response.json();
-
-  return data;
+  return response.json();
 }
