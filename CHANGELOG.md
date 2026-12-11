@@ -16,6 +16,7 @@
 - **Decision & justification:** Use plain CSS because the design will be simple.
 - **Concepts explained:** None.
 - **TODO:** Implement styles for the existing components.
+- **Skills used:** /explain
 
 ## 2026-12-11 — Custom-hook rationale
 
@@ -24,6 +25,15 @@
 - **Decision & justification:** I added custom hooks mainly because of the 50-line limit. They separate logic from the UI, so components do not have to manage state, search cities, fetch data, handle interactions, and render everything together. React does not require custom hooks, but I find them useful when a component has many states and effects and I want it to focus on rendering.
 - **Concepts explained:** Custom hooks are optional; they can group stateful logic and keep component rendering code focused.
 - **TODO:** None for this decision.
+
+## 2026-12-12 — CSS file organization
+
+- **Did:** Chose where to keep component styles; styling itself is still to be implemented.
+- **Options considered:** Keep each stylesheet beside its component, or centralize styles in a shared location. Consider ease of navigation, reuse of shared styles, and readability. `docs/TASK.md` → **Technical Requirements** describes decomposing the UI into components; it does not prescribe CSS file placement.
+- **Decision & justification:** Keep styles beside components because it makes the project architecture easier to understand and feels more readable.
+- **Concepts explained:** Component-adjacent styles make a component's files easy to find together; centralized styles can make shared rules easier to locate and reuse.
+- **TODO:** Implement the styles for existing components.
+- **Skills used:** /explain
 
 ## 2026-12-11 — City search and selected weather
 
