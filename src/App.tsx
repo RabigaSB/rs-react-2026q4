@@ -7,13 +7,12 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 
-import WeatherCard from "./components/WeatherCard";
+import WeatherCard from './components/WeatherCard';
 
 export function App() {
-
   return (
     <main>
-      <WeatherCard/>
+      <WeatherCard />
       <h1>Weather Dashboard — start here</h1>
       <p>
         Open <code>TASK.md</code> for the requirements, then work through them with your AI

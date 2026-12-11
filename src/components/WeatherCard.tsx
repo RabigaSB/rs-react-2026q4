@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
-import { getWeather } from "../services/weatherApi";
-import type { WeatherData } from "../types/weather";
-import { getWeatherDescription } from "../utils/weatherDescriptions";
+import { useEffect, useState } from 'react';
+import { getWeather } from '../services/weatherApi';
+import type { WeatherData } from '../types/weather';
+import { getWeatherDescription } from '../utils/weatherDescriptions';
 
 function WeatherCard() {
   const [weather, setWeather] = useState<WeatherData | null>(null);
@@ -22,8 +22,8 @@ function WeatherCard() {
         const data = await getWeather(latitude, longitude, controller.signal);
         setWeather(data);
       } catch (err) {
-        if (err instanceof Error && err.name === "AbortError") return;
-        setError(err instanceof Error ? err.message : "Something went wrong");
+        if (err instanceof Error && err.name === 'AbortError') return;
+        setError(err instanceof Error ? err.message : 'Something went wrong');
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
