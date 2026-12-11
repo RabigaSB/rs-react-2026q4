@@ -12,6 +12,7 @@ import WeatherCard from './components/WeatherCard/WeatherCard';
 import SearchBar from './components/SearchBar/SearchBar';
 import type { Units } from './types/weather';
 import type { City } from './types/city';
+import './style.css';
 
 export function App() {
   const [selectedCity, setSelectedCity] = useState<City | null>(null);
@@ -23,7 +24,7 @@ export function App() {
   }
 
   return (
-    <main>
+    <main className="app_container">
       <h1>Weather Dashboard</h1>
 
       <SearchBar onSearch={handleSearch} />

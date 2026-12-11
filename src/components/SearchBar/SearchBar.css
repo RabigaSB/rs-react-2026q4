@@ -1,0 +1,59 @@
+#search-bar-form {
+  display: grid;
+  grid-template-columns: 5fr 1fr 1fr;
+  position: relative;
+  gap: 16px;
+}
+
+#city-suggestion-list {
+  position: absolute;
+  list-style: none;
+  background-color: antiquewhite;
+  border-radius: 8px;
+  border: 1px solid gray;
+  padding-left: 0;
+  min-width: 400px;
+}
+
+.city-suggestion-list-item button {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid grey;
+  padding: 10px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.city-suggestion-list-item:last-child button {
+  border-bottom: none;
+}
+
+.city-suggestion-list-item button:hover {
+  background-color: burlywood;
+}
+
+.city-suggestion-list-item:first-child button:hover {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.city-suggestion-list-item:last-child button:hover {
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+#search-bar-input,
+#temp-unit,
+#search-bar-button {
+  padding: 10px;
+  border-radius: 8px;
+}
+
+#temp-unit,
+#search-bar-button {
+  cursor: pointer;
+}
+
+#search-bar-button:hover {
+  background-color: lightgrey;
+}

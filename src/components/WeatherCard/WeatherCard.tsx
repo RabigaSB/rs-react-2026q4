@@ -1,6 +1,7 @@
 import { getWeatherDescription } from '../../utils/weatherDescriptions';
 import type { WeatherCardProps } from './WeatherCard-types';
 import { useWeather } from './useWeather';
+import './WeatherCard.css';
 
 function WeatherCard({ latitude, longitude, units, cityName }: WeatherCardProps) {
   const { weather, loading, error } = useWeather(latitude, longitude, units);
@@ -12,7 +13,7 @@ function WeatherCard({ latitude, longitude, units, cityName }: WeatherCardProps)
   const unit = units === 'metric' ? '°C' : '°F';
 
   return (
-    <div>
+    <div id="weather-card-container">
       <h2>{cityName}</h2>
       <p>
         Temperature: {weather.current.temperature_2m}
