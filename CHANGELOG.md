@@ -43,3 +43,11 @@
 - **Concepts explained:** `useEffect` cleanup can cancel an in-flight request when its inputs change or its component unmounts. The request key prevents weather for an earlier city or unit selection from being shown as the current result while the next request loads.
 - **TODO:** Decide and log the custom-hook boundary with options, criteria, and the relevant `docs/hooks.md` → **Custom Hooks** reading. The previous TODO to connect the card to searched city and units is addressed by this commit.
 - **Skills used:** /review, /defend
+
+## 2026-12-12 — Saved-location state tool
+
+- **Did:** Chose the state tool for the saved locations collection and each item's fetch lifecycle; implementation is not started yet.
+- **Options considered:** `useState` or `useReducer`. Consider how add, remove, and refetch updates stay consistent, how each item's `idle → loading → success/error` status is represented, and how update logic can be unit-tested. Reading: `docs/hooks.md` → **Basic Hooks (`useState`)** and **Advanced Hooks (`useReducer`)**.
+- **Decision & justification:** I choose `useReducer` because adding, removing, and updating saved locations can happen through one reducer instead of separate state setter operations. It should make updates more predictable, keep actions in one place, and make testing easier because the reducer is separate from React and fetching logic. It will also be easier to add other states in the future than to pass logic through different handlers.
+- **Concepts explained:** Each saved location needs an independent fetch status so fetching one city does not change another city's state.
+- **TODO:** Plan the reducer actions, the fetch-effect flow, and how saved locations will be added and removed before implementation.
