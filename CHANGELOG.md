@@ -109,3 +109,42 @@
 - **Decision & justification:** I choose to split the actions by outcome because it improves type safety. It ensures that a successful update always includes weather data and an error update includes an error message. It also makes the reducer easier to understand and test.
 - **Concepts explained:** Action types can require different payloads for different state transitions.
 - **TODO:** Update the action union and reducer for loading, success, and error outcomes; then review the change.
+
+## 2026-12-12 — Saved-location reducer implementation
+
+- **Did:** Added the `SavedLocation` and reducer action types, plus a pure reducer for adding and removing locations, rejecting duplicates by coordinates and units, setting idle/loading status, recording fetch errors, and replacing cached weather after successful fetches. The reducer preserves cached weather during loading and errors.
+- **Options considered:** Applied the previously recorded choices: `useReducer` for collection updates, a collection-level refetch effect, parent-owned current weather, duplicates prevented only when coordinates and units both match, IDs generated before dispatch, cached weather preserved during loading/errors, and outcome-specific fetch actions.
+- **Decision & justification:** Implemented the choices recorded in the preceding saved-location decision entries. The student chose a reducer because it centralizes predictable updates and is easier to test; split outcome actions for type safety and clarity; and preserve cached weather during loading/errors, replacing it on success.
+- **Concepts explained:** Reducers apply pure state transitions; action payloads can require data appropriate to each outcome.
+- **TODO:** Integrate the reducer with the app and collection-level fetch effects. Add reducer tests later, as deferred by the student.
+- **Skills used:** /review
+
+## 2026-12-13 — Complete saved-locations Feature 4 integration
+
+- **Did:** Added the current weather result to the saved-locations collection with coordinate-and-units duplicate checks, connected Add and Remove actions, and completed per-item Refresh fetching with abort cleanup and cached weather preservation. Added focused reducer tests for add, duplicate, loading/error, and success transitions.
+- **Options considered:** Applied the already-recorded choices for `useReducer`, outcome-specific actions, random UUIDs, duplicate handling, cached weather, and per-item refetch behavior.
+- **Decision & justification:** Integrated the implementation according to the student's preceding decisions. Saved items use the fixed `SavedLocation` shape, with the weather cache stored as `tempC`, and the Add button is disabled when the selected place-and-units combination is already saved.
+- **Concepts explained:** A per-item refresh effect can abort its own `fetch()` on refresh or unmount, and an initial-status ref tracks whether a newly saved idle item needs its first fetch without immediately refetching an item that already has cached weather.
+- **TODO:** Add and log the broader testing strategy and persistence custom-hook decision before implementing Features 5 and 8.
+- **Skills used:** /review
+
+**2026-12-13 — Note:** The saved-locations integration entry in `CHANGELOG.md` was added directly by the student (not through the AI-maintained record).
+
+## 2026-12-13 — Celsius cache and fetch timestamp
+
+- **Did:** Recorded the handling needed to keep the required `tempC` cache accurate for imperial searches and to define when `fetchedAt` is captured.
+- **Options considered:** For cache data, normalize the selected-unit search result when saving or fetch metric cache data and convert for imperial display; for `fetchedAt`, use response receipt or the API observation time. Consider the fixed `tempC` shape and what “Last updated” should communicate. Reading: `docs/TASK.md` → **Feature 4**.
+- **Decision & justification:** Declined — chose metric cache data with conversion at Add and imperial display, and response-received timestamps, but provided no reason. Justification still owed.
+- **Concepts explained:** `tempC` remains Celsius regardless of the location's display units; the response-received time is distinct from when the user clicks Add.
+- **TODO:** Implement the selected handling; justification remains owed.
+
+## 2026-12-13 — Integrate Feature 4 with collection-level refetch
+
+- **Did:** Connected reducer state to Add and Remove; normalized imperial search temperatures into the required Celsius cache; preserved the search response time on Add; converted cached Celsius values for imperial display; and moved saved-location refresh requests into a collection-level effect with abort handling for removed items and unmounts.
+- **Options considered:** Followed the logged choices for `useReducer`, parent-owned search weather, coordinate-and-units duplicate prevention, pre-dispatch UUID generation, cached-weather preservation, outcome-specific reducer actions, and collection-level effects.
+- **Decision & justification:** Implemented the recorded decisions. The previously selected cache/timestamp handling has no justification recorded; it remains owed.
+- **Concepts explained:** A cached temperature's storage unit is independent of its display unit; the list effect observes loading statuses and starts at most one active request per saved ID.
+- **TODO:** Testing strategy remains open; reducer tests already exist, but add focused behavior tests after choosing the broader strategy. Feature 5 persistence is separate.
+- **Skills used:** /review
+
+**2026-12-13 — Note:** The Celsius cache/timestamp and collection-level refetch entries were added directly by the student (not through the AI-maintained record).

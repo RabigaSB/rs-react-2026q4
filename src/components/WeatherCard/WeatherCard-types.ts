@@ -1,8 +1,11 @@
-import type { Units } from '../../types/weather';
+import type { Units, WeatherData } from '../../types/weather';
 
 export interface WeatherCardProps {
-  latitude: number;
-  longitude: number;
-  units: Units;
   cityName: string;
+  units: Units;
+  weather: WeatherData | null;
+  loading: boolean;
+  error: string | null;
+  onAdd?: () => void;
+  isSaved?: boolean;
 }
