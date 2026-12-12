@@ -83,3 +83,29 @@
 - **Decision & justification:** Generate a random ID before dispatching the Add action using `crypto.randomUUID()`. This gives each saved item a unique ID, including when the same location is saved with different units; generating it outside the reducer keeps the reducer pure; saving it in localStorage keeps it stable after reload.
 - **Concepts explained:** Keep non-deterministic ID generation outside a pure reducer and pass the resulting ID in the action.
 - **TODO:** Implement the pure reducer before wiring in fetch effects.
+
+## 2026-12-12 — Reducer tests deferred
+
+- **Did:** Deferred writing reducer tests while the saved-location reducer is still being developed.
+- **Options considered:** Add reducer tests with the current reducer slice or defer them until later. The full testing strategy remains open. Reading: `docs/TASK.md` → **Feature 8** and `docs/README.md` → **Testing strategy**.
+- **Decision & justification:** Deferred by student — “I'll do it later.” Revisit after the reducer implementation is complete; reducer tests remain required by the task.
+- **Concepts explained:** None.
+- **TODO:** Add reducer tests and choose the broader test strategy after the reducer behavior is established.
+- **Skills used:** /review
+
+## 2026-12-12 — Preserve cached weather during refresh
+
+- **Did:** Chose how a saved location's cached weather behaves during and after a refetch; reducer update is not implemented yet.
+- **Options considered:** Preserve cached weather during loading and errors, or clear it when a refresh starts. Consider what data remains available while a request is pending or fails. Reading: `docs/TASK.md` → **Feature 4**.
+- **Decision & justification:** Keep cached weather when a saved location is refreshed. During loading, the previous weather remains visible. If refreshing fails, the previous weather is preserved and an error is stored. When refreshing succeeds, the cached weather is replaced with the latest data.
+- **Concepts explained:** A saved location can hold both its last successful weather result and the status/error from a later refresh.
+- **TODO:** Update the reducer to preserve cached weather for status-only/loading/error actions and replace it on successful refresh.
+- **Skills used:** /review
+
+## 2026-12-12 — Outcome-specific reducer actions
+
+- **Did:** Chose to represent saved-location fetch outcomes with separate reducer action types; implementation is not updated yet.
+- **Options considered:** Keep a generic status action with optional weather/error fields, or split actions by outcome so payload requirements follow the outcome. Consider type safety, reducer clarity, and testability. Reading: `docs/TASK.md` → **Feature 4** and `docs/hooks.md` → **Advanced Hooks (`useReducer`)**.
+- **Decision & justification:** I choose to split the actions by outcome because it improves type safety. It ensures that a successful update always includes weather data and an error update includes an error message. It also makes the reducer easier to understand and test.
+- **Concepts explained:** Action types can require different payloads for different state transitions.
+- **TODO:** Update the action union and reducer for loading, success, and error outcomes; then review the change.
