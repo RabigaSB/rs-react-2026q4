@@ -51,3 +51,35 @@
 - **Decision & justification:** I choose `useReducer` because adding, removing, and updating saved locations can happen through one reducer instead of separate state setter operations. It should make updates more predictable, keep actions in one place, and make testing easier because the reducer is separate from React and fetching logic. It will also be easier to add other states in the future than to pass logic through different handlers.
 - **Concepts explained:** Each saved location needs an independent fetch status so fetching one city does not change another city's state.
 - **TODO:** Plan the reducer actions, the fetch-effect flow, and how saved locations will be added and removed before implementation.
+
+## 2026-12-12 — Saved-location refetch effect placement
+
+- **Did:** Chose where the per-location refetch effect will live; implementation is not started yet.
+- **Options considered:** Give each saved-location item its own effect, or manage requests in one collection-level effect. Consider request independence, cleanup when an item is removed, and maintainability. Reading: `docs/hooks.md` → **Basic Hooks (`useEffect`)**.
+- **Decision & justification:** I think managing all saved-location requests in one place is logically correct and easier to maintain in the future.
+- **Concepts explained:** The request lifecycle needs to remain independent per item, and effect cleanup must handle requests that outlive their location or component.
+- **TODO:** Plan the reducer actions and how the collection-level effect starts and records each request before implementation.
+
+## 2026-12-12 — Saved-location data ownership and actions
+
+- **Did:** Planned how the current weather result reaches the saved-location collection and described Add, Remove, and Refresh behavior.
+- **Options considered:** Keep the weather fetch result in `WeatherCard` and pass it to the parent with a callback, or move ownership of the current result higher in the component tree. Consider which component coordinates the collection, where the data is needed, and whether the same weather data would be duplicated. Reading: `docs/TASK.md` → **Feature 4** and `docs/hooks.md` → **Basic Hooks (`useState`)**.
+- **Decision & justification:** Move ownership of the current weather result higher in the component tree. The parent coordinates saved locations, so it should own the data needed to add one. This gives a single source of truth and avoids unnecessary duplication of weather data between components.
+- **Concepts explained:** Add creates a location with a unique ID and the required city, coordinate, units, and weather fields; its initial status is `success` when weather is available or `idle` when it is not. Remove deletes the selected location and prevents a pending request from updating it. Refresh changes only the selected location through `loading` to `success` or `error`.
+- **TODO:** Choose how to generate unique IDs; implement the pure reducer before wiring in fetch effects.
+
+## 2026-12-12 — Saved-location duplicate rule
+
+- **Did:** Chose how Add handles a location that is already saved.
+- **Options considered:** Allow duplicates, prevent duplicates by coordinates, or prevent duplicates only when both coordinates and units match. Consider whether the list represents places or place-and-unit combinations. Reading: `docs/TASK.md` → **Feature 4**.
+- **Decision & justification:** Prevent duplicates only when both coordinates and units match. The list represents place-and-unit combinations: the same coordinates with different units are useful separate preferences, while repeating the same coordinates and units is unnecessary. On Add, check latitude, longitude, and units before creating a new item.
+- **Concepts explained:** The duplicate rule is based on the combination of coordinates and units, while each saved item still has its own unique ID.
+- **TODO:** Choose how to generate unique IDs; implement the pure reducer before wiring in fetch effects.
+
+## 2026-12-12 — Saved-location ID generation
+
+- **Did:** Chose how IDs will be created for newly added saved locations.
+- **Options considered:** Generate a random ID before dispatching the add action, or derive an ID from the saved location fields. Consider uniqueness for different unit choices, reducer purity, and persistence stability. Reading: `docs/hooks.md` → **Advanced Hooks (`useReducer`)** and `docs/TASK.md` → **Feature 4**.
+- **Decision & justification:** Generate a random ID before dispatching the Add action using `crypto.randomUUID()`. This gives each saved item a unique ID, including when the same location is saved with different units; generating it outside the reducer keeps the reducer pure; saving it in localStorage keeps it stable after reload.
+- **Concepts explained:** Keep non-deterministic ID generation outside a pure reducer and pass the resulting ID in the action.
+- **TODO:** Implement the pure reducer before wiring in fetch effects.
