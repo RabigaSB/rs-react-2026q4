@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { getWeather } from '../../services/weatherApi';
 import type { City } from '../../types/city';
 import type { WeatherData, Units } from '../../types/weather';
+import { getErrorMessage } from '../../utils/getErrorMessage';
 
 interface WeatherResult {
   key: string;
@@ -36,7 +37,7 @@ export function useWeather(city: City | null, units: Units) {
         setResult({
           key,
           weather: null,
-          error: err instanceof Error ? err.message : 'Something went wrong',
+          error: getErrorMessage(err),
           fetchedAt: null,
         });
       });

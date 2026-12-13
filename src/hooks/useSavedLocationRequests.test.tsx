@@ -81,3 +81,23 @@ describe('useSavedLocationRequests cancellation', () => {
     expect(dispatch).not.toHaveBeenCalled();
   });
 });
+
+describe('useSavedLocationRequests network errors', () => {
+  it('dispatches friendly wording when a refresh cannot reach the service', async () => {
+    server.use(http.get(weatherEndpoint, () => HttpResponse.error()));
+    const dispatch = vi.fn<Dispatch<SavedLocationsAction>>();
+
+    renderHook(() => useSavedLocationRequests([loadingLocation], dispatch));
+
+    await waitFor(() => {
+      expect(dispatch).toHaveBeenCalledWith(
+        expect.objectContaining({
+          type: 'FETCH_ERROR',
+          payload: expect.objectContaining({
+            error: 'Could not connect to the service. Check your connection and try again.',
+          }),
+        }),
+      );
+    });
+  });
+});

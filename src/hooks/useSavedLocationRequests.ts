@@ -3,6 +3,7 @@ import type { Dispatch } from 'react';
 import { getWeather } from '../services/weatherApi';
 import type { SavedLocation, SavedLocationsAction } from '../types/savedLocation';
 import type { WeatherData } from '../types/weather';
+import { getErrorMessage } from '../utils/getErrorMessage';
 
 function fetchLocationWeather(
   location: SavedLocation,
@@ -35,7 +36,7 @@ function fetchLocationWeather(
         type: 'FETCH_ERROR',
         payload: {
           id: location.id,
-          error: err instanceof Error ? err.message : 'Something went wrong',
+          error: getErrorMessage(err),
         },
       });
     })

@@ -102,6 +102,32 @@ describe('Weather request errors', () => {
   });
 });
 
+describe('Network errors', () => {
+  it('shows a friendly message when city search cannot reach the service', async () => {
+    const user = userEvent.setup();
+    server.use(http.get(geocodingEndpoint, () => HttpResponse.error()));
+
+    render(<App />);
+    await user.type(screen.getByRole('textbox', { name: 'Search city' }), 'Astana');
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Could not connect to the service. Check your connection and try again.',
+    );
+  });
+
+  it('shows a friendly message when weather cannot reach the service', async () => {
+    const user = userEvent.setup();
+    server.use(http.get(weatherEndpoint, () => HttpResponse.error()));
+
+    render(<App />);
+    await searchAstana(user, 'metric');
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Could not connect to the service. Check your connection and try again.',
+    );
+  });
+});
+
 describe('Error Boundary', () => {
   it('logs a render error, shows a generic fallback, and retries the dashboard', async () => {
     const user = userEvent.setup();

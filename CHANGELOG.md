@@ -250,4 +250,20 @@
 - **Decision & justification:** Implemented the selected design to keep the heading and trigger available, allow retry without a page reload, show a friendly fallback, and preserve developer diagnostics in the console.
 - **Concepts explained:** A render-time error from a descendant is caught by the boundary; resetting the boundary alone would immediately rethrow while the trigger remained active, so retry also resets the trigger state.
 - **TODO:** None.
+
+## 2026-12-13 — Normalize raw network errors
+
+- **Did:** Chose the fallback policy for browser/network failures before updating the shared error helper.
+- **Options considered:** Use one friendly network-failure message across all operations, or allow callers to provide operation-specific fallback wording. Consider consistency and how specifically recovery guidance should match the failed operation. Reading: `docs/TASK.md` → **Feature 3**.
+- **Decision & justification:** Use a shared message — “it's easier to implement i guess.”
+- **Concepts explained:** Fetch network failures commonly reject with a `TypeError`; application-generated messages can remain intact while browser-generated messages are normalized.
+- **TODO:** Apply the shared message through the helper in search, weather, and saved-location requests, while preserving friendly HTTP-status errors; add focused tests.
+
+## 2026-12-13 — Normalize browser network errors
+
+- **Did:** Updated `getErrorMessage` to replace fetch `TypeError`s with a shared actionable message and unknown rejections with a friendly fallback, while preserving application-generated messages such as HTTP-status errors. Applied it to city search, weather search, and saved-location refresh.
+- **Options considered:** Applied the selected shared fallback policy.
+- **Decision & justification:** Used one shared message for network failures because “it's easier to implement i guess.”
+- **Concepts explained:** Browser fetch failures commonly use `TypeError`; service-generated `Error` messages can retain useful details such as HTTP status codes.
+- **TODO:** None.
 - **Skills used:** /review
