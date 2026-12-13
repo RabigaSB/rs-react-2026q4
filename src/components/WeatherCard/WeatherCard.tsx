@@ -11,9 +11,14 @@ function WeatherCard({
   onAdd,
   isSaved = false,
 }: WeatherCardProps) {
-  if (loading) return <div>Loading weather...</div>;
-  if (error) return <div role="alert">{error}</div>;
-  if (!weather) return <div>No weather data available</div>;
+  if (loading) return <div className="weather-card-state">Loading weather...</div>;
+  if (error)
+    return (
+      <div className="weather-card-state" role="alert">
+        {error}
+      </div>
+    );
+  if (!weather) return <div className="weather-card-state">No weather data available</div>;
 
   const unit = units === 'metric' ? '°C' : '°F';
 

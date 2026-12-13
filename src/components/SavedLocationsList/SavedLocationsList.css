@@ -1,0 +1,24 @@
+.saved-locations {
+  margin-top: 2.25rem;
+}
+
+.saved-locations h2 {
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+}
+
+.saved-locations > p {
+  margin: 0;
+  padding: 1.1rem 1.2rem;
+  color: var(--muted);
+  background: rgb(255 253 250 / 75%);
+  border: 1px dashed #d8cbbd;
+  border-radius: 14px;
+}
+
+.saved-locations-list {
+  display: grid;
+  gap: 0.85rem;
+}

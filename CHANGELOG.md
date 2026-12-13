@@ -267,3 +267,21 @@
 - **Concepts explained:** Browser fetch failures commonly use `TypeError`; service-generated `Error` messages can retain useful details such as HTTP status codes.
 - **TODO:** None.
 - **Skills used:** /review
+
+## 2026-12-13 — Choose dashboard visual style
+
+- **Did:** Chose the dashboard palette and page layout before styling.
+- **Options considered:** Light sky, dark night, or warm minimal palette; centered single-column or responsive split layout. Consider contrast, hierarchy, readability, and mobile adaptation. Reading: `docs/TASK.md` → **Feature 2**.
+- **Decision & justification:** Use a warm minimal palette and centered column — “The dashboard will be more attractive that way.”
+- **Concepts explained:** Component-adjacent styles keep each component's visual rules near its markup; shared colors and spacing can remain in the global stylesheet.
+- **TODO:** Apply the selected visual treatment to shared layout and existing component styles.
+
+## 2026-12-13 — Apply warm minimal dashboard styling
+
+- **Did:** Added a warm neutral palette, centered responsive column, surfaced cards, styled search/results/saved locations and states, and visible keyboard focus treatments. Kept component-specific rules in their adjacent stylesheets.
+- **Options considered:** Applied the selected warm minimal visual style and centered-column layout using the existing plain-CSS organization.
+- **Decision & justification:** Used the warm minimal palette and centered layout because “The dashboard will be more attractive that way.”
+- **Concepts explained:** Shared CSS custom properties keep colors and surfaces consistent; a narrow centered column can remain usable on small screens by adjusting spacing and saved-item actions.
+- **TODO:** None.
+
+**2026-12-13 — Note:** The dashboard style decision entry includes a `/review` skills-used record not authored in this implementation session; it was retained.
