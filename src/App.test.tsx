@@ -1,12 +1,15 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
+import { afterEach, vi } from 'vitest';
 import { App } from './App';
 import { server } from './test/server';
 import type { Units } from './types/weather';
 
 const weatherEndpoint = 'https://api.open-meteo.com/v1/forecast';
 const geocodingEndpoint = 'https://geocoding-api.open-meteo.com/v1/search';
+
+afterEach(() => vi.restoreAllMocks());
 
 async function selectAstana(user: ReturnType<typeof userEvent.setup>) {
   await user.type(screen.getByRole('textbox', { name: 'Search city' }), 'Astana');
@@ -96,5 +99,32 @@ describe('Weather request errors', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(
       "We couldn't load weather data (HTTP 503). Please try again.",
     );
+  });
+});
+
+describe('Error Boundary', () => {
+  it('logs a render error, shows a generic fallback, and retries the dashboard', async () => {
+    const user = userEvent.setup();
+    const errorLog = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Test error boundary' }));
+
+    expect(await screen.findByRole('heading', { name: 'Something went wrong' })).toBeVisible();
+    expect(screen.getByText(/unexpected error/iu)).toBeVisible();
+    expect(
+      screen.queryByText(/Test error from the Error Boundary control/iu),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Weather Dashboard' })).toBeVisible();
+    expect(errorLog).toHaveBeenCalledWith(
+      'Error caught by ErrorBoundary:',
+      expect.objectContaining({ message: 'Test error from the Error Boundary control' }),
+      expect.stringContaining('TestErrorTrigger'),
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Try again' }));
+
+    expect(screen.getByText('No saved locations yet.')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Test error boundary' })).toBeVisible();
   });
 });

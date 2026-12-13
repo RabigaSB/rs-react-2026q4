@@ -7,13 +7,23 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 
+import { useState } from 'react';
 import WeatherCard from './components/WeatherCard/WeatherCard';
 import SearchBar from './components/SearchBar/SearchBar';
 import SavedLocationsList from './components/SavedLocationsList/SavedLocationsList';
+import { ErrorBoundary } from './components/ErrorBoundary/ErrorBoundary';
 import { useDashboard } from './hooks/useDashboard';
 import './style.css';
 
-export function App() {
+function TestErrorTrigger({ shouldThrow }: { shouldThrow: boolean }) {
+  if (shouldThrow) {
+    throw new Error('Test error from the Error Boundary control');
+  }
+
+  return null;
+}
+
+function DashboardContent() {
   const {
     selectedCity,
     units,
@@ -30,9 +40,7 @@ export function App() {
   } = useDashboard();
 
   return (
-    <main className="app_container">
-      <h1>Weather Dashboard</h1>
-
+    <>
       <SearchBar onSearch={handleSearch} />
 
       {storageError && (
@@ -55,6 +63,23 @@ export function App() {
       )}
 
       <SavedLocationsList locations={savedLocations} dispatch={dispatch} onRemove={handleRemove} />
+    </>
+  );
+}
+
+export function App() {
+  const [shouldTriggerError, setShouldTriggerError] = useState(false);
+
+  return (
+    <main className="app_container">
+      <h1>Weather Dashboard</h1>
+      <button type="button" onClick={() => setShouldTriggerError(true)}>
+        Test error boundary
+      </button>
+      <ErrorBoundary onReset={() => setShouldTriggerError(false)}>
+        <TestErrorTrigger shouldThrow={shouldTriggerError} />
+        <DashboardContent />
+      </ErrorBoundary>
     </main>
   );
 }

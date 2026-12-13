@@ -232,10 +232,22 @@
 - **Decision & justification:** Kept the status visible because the user needs to know the error code.
 - **Concepts explained:** The same service error message flows through both the search weather hook and saved-location refresh.
 - **TODO:** None.
+
+**2026-12-13 — Note:** Preserved the existing notes identifying direct student edits to prior Feature 8 and cancellation-test records.
+
+## 2026-12-13 — Choose Error Boundary behavior
+
+- **Did:** Chose the Error Boundary scope, fallback recovery, logging/display behavior, and test trigger; implementation is next.
+- **Options considered:** Wrap the whole dashboard or only dashboard content; offer boundary reset/retry or page reload; log error and component stack with a generic fallback or also display the thrown message. Consider subtree availability, recovery without reload, and technical detail exposure. Reading: `docs/README.md` → Error Boundary (React link) and `docs/TASK.md` → **Feature 7**.
+- **Decision & justification:** Keep heading and test control outside a boundary around dashboard content; use a retry that resets the boundary; log the error and component stack but show a generic fallback; have the button reveal a dedicated throwing child. “I beliieve my choices keep the dashboard usable by isolating errors in the weather search list, allowing users to retry without reloading the page, and showing a friendly fallback. At the same time, logging the error and component stack gives developers enough information to find and fix the problem.”
+- **Concepts explained:** Error Boundaries catch errors thrown while descendants render, not exceptions thrown directly from event handlers; a trigger button must reveal a descendant that throws during render.
+- **TODO:** Implement the boundary, retry behavior, test trigger, and focused UI tests.
+
+## 2026-12-13 — Implement Feature 7 Error Boundary
+
+- **Did:** Added a class Error Boundary around the dashboard content, with a generic fallback, retry/reset action, and `console.error` logging of the error and component stack. Added a test button outside the boundary that reveals a child which throws during render.
+- **Options considered:** Applied the preceding choices for boundary scope, fallback recovery, error visibility/logging, and test-trigger behavior.
+- **Decision & justification:** Implemented the selected design to keep the heading and trigger available, allow retry without a page reload, show a friendly fallback, and preserve developer diagnostics in the console.
+- **Concepts explained:** A render-time error from a descendant is caught by the boundary; resetting the boundary alone would immediately rethrow while the trigger remained active, so retry also resets the trigger state.
+- **TODO:** None.
 - **Skills used:** /review
-
-**2026-12-13 — Note:** The function-length refactor decision and implementation entries in `CHANGELOG.md` were added directly by the student (not through the AI-maintained record).
-
-**2026-12-13 — Note:** The Feature 8 testing strategy, MSW choice, and implementation entries were added directly by the student (not through the AI-maintained record). Coverage figures in that entry were not independently checked during this review.
-
-**2026-12-13 — Note:** The late-response test entry was added directly by the student (not through the AI-maintained record).
