@@ -183,6 +183,43 @@
 - **Decision & justification:** Implemented the selected refactors; the request-hook rationale remains owed as recorded above.
 - **Concepts explained:** Small pure helpers keep reducer transitions isolated; custom hooks can group stateful logic while components focus on composition; describe groups organize tests without changing their assertions.
 - **TODO:** None for these lint warnings.
+
+## 2026-12-13 — Choose Feature 8 test scope
+
+- **Did:** Chose the test scope and hook-testing approach; implementation is not started yet.
+- **Options considered:** Test integrated App flows, focused component behavior, or a mix; test hooks directly with `renderHook`, through a rendered component, or with a mix of direct hook tests and UI integration tests. Consider user-visible behavior versus implementation details and which logic needs isolated tests. Reading: `docs/README.md` → Testing strategy and `docs/TASK.md` → Feature 8.
+- **Decision & justification:** Test key user flows through RTL and `userEvent`, while testing hooks and reducers separately to check their logic in isolation.
+- **Concepts explained:** App-level tests exercise integrated user behavior; direct hook tests can focus on persistence and state behavior independently.
+- **TODO:** Select how external API calls will be mocked before writing tests.
+
+## 2026-12-13 — Choose MSW for API mocks
+
+- **Did:** Chose the external-call mocking boundary for Feature 8; implementation is not started yet.
+- **Options considered:** Use Vitest module mocks or MSW request handlers. Consider whether tests should mock service functions or intercept HTTP requests, and whether request details should be exercised. Reading: `docs/README.md` → Testing strategy and `docs/TASK.md` → Feature 8.
+- **Decision & justification:** Use MSW because both geocoding and weather data come from external APIs; request handlers can mock both endpoints and keep tests independent of the network.
+- **Concepts explained:** MSW intercepts requests at the network boundary, allowing application code to use its normal service functions without contacting real APIs.
+- **TODO:** Add MSW handlers and focused component, hook, reducer, and API behavior tests; meet Feature 8 coverage thresholds.
+
+## 2026-12-13 — Implement Feature 8 tests
+
+- **Did:** Added MSW handlers for geocoding and weather requests; added App user-flow tests, direct persistence/request-hook tests, saved-location validation tests, and retained reducer unit tests. Test support files are excluded from application coverage. All external requests fail the test if left without a handler.
+- **Options considered:** Applied the selected App-flow + mixed hook test strategy and MSW request interception.
+- **Decision & justification:** Test key user flows through RTL and `userEvent`, while testing hooks and reducers separately to check their logic in isolation. Use MSW because both geocoding and weather data come from external APIs; request handlers mock both endpoints and keep tests independent of the network.
+- **Concepts explained:** MSW intercepts HTTP requests while application services run normally; RTL assertions focus on user-observable behavior; direct hook tests isolate storage and request lifecycle behavior.
+- **TODO:** None. Coverage: 95.04% statements, 82.68% branches, 100% functions, and 98.3% lines.
+- **Skills used:** /review
+
+## 2026-12-13 — Verify removed-location late responses
+
+- **Did:** Updated the cancellation test to wait until the delayed MSW handler is ready to return its response before asserting that removing the location prevented any reducer dispatch.
+- **Options considered:** Check for no dispatch before the delayed request finishes, or synchronize the assertion with the mock response becoming ready.
+- **Decision & justification:** Wait for the delayed response-ready signal so the test verifies the late-response case instead of passing before the request completes.
+- **Concepts explained:** An asynchronous cancellation test must observe the request after its delayed completion point to prove stale results are ignored.
+- **TODO:** None.
 - **Skills used:** /review
 
 **2026-12-13 — Note:** The function-length refactor decision and implementation entries in `CHANGELOG.md` were added directly by the student (not through the AI-maintained record).
+
+**2026-12-13 — Note:** The Feature 8 testing strategy, MSW choice, and implementation entries were added directly by the student (not through the AI-maintained record). Coverage figures in that entry were not independently checked during this review.
+
+**2026-12-13 — Note:** The late-response test entry was added directly by the student (not through the AI-maintained record).
