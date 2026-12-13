@@ -6,15 +6,80 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
-export function App() {
+
+import { useState } from 'react';
+import WeatherCard from './components/WeatherCard/WeatherCard';
+import SearchBar from './components/SearchBar/SearchBar';
+import SavedLocationsList from './components/SavedLocationsList/SavedLocationsList';
+import { ErrorBoundary } from './components/ErrorBoundary/ErrorBoundary';
+import { useDashboard } from './hooks/useDashboard';
+import './style.css';
+
+function TestErrorTrigger({ shouldThrow }: { shouldThrow: boolean }) {
+  if (shouldThrow) {
+    throw new Error('Test error from the Error Boundary control');
+  }
+
+  return null;
+}
+
+function DashboardContent() {
+  const {
+    selectedCity,
+    units,
+    savedLocations,
+    dispatch,
+    storageError,
+    weather,
+    loading,
+    error,
+    handleSearch,
+    handleRemove,
+    handleAdd,
+    isSelectedLocationSaved,
+  } = useDashboard();
+
   return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+    <>
+      <SearchBar onSearch={handleSearch} />
+
+      {storageError && (
+        <output>
+          {storageError} Saved locations are available for this session, but changes may be lost
+          after reloading.
+        </output>
+      )}
+
+      {selectedCity && (
+        <WeatherCard
+          cityName={selectedCity.name}
+          units={units}
+          weather={weather}
+          loading={loading}
+          error={error}
+          onAdd={handleAdd}
+          isSaved={isSelectedLocationSaved}
+        />
+      )}
+
+      <SavedLocationsList locations={savedLocations} dispatch={dispatch} onRemove={handleRemove} />
+    </>
+  );
+}
+
+export function App() {
+  const [shouldTriggerError, setShouldTriggerError] = useState(false);
+
+  return (
+    <main className="app_container">
+      <h1>Weather Dashboard</h1>
+      <button type="button" onClick={() => setShouldTriggerError(true)}>
+        Test error boundary
+      </button>
+      <ErrorBoundary onReset={() => setShouldTriggerError(false)}>
+        <TestErrorTrigger shouldThrow={shouldTriggerError} />
+        <DashboardContent />
+      </ErrorBoundary>
     </main>
   );
 }
