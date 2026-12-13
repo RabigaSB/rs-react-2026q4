@@ -148,3 +148,22 @@
 - **Skills used:** /review
 
 **2026-12-13 — Note:** The Celsius cache/timestamp and collection-level refetch entries were added directly by the student (not through the AI-maintained record).
+
+## 2026-12-13 — Feature 5 persistence hook design
+
+- **Did:** Chose the custom-hook boundary and storage-failure behavior for saved-location persistence; implementation is next.
+- **Options considered:** Let the hook expose storage read/write operations while the app owns reducer initialization and persistence, or let the hook own reducer initialization and persistence and return state/dispatch. For storage failures, show a non-blocking warning and continue in memory, or show a blocking error. Consider reducer ownership, reusability, error visibility, and continued access to saved locations. Reading: `docs/TASK.md` → **Feature 5** and `docs/hooks.md` → **Custom Hooks**.
+- **Decision & justification:** Use a persistent reducer hook because “This keeps App simpler and puts the storage logic in one place.” Show a warning on localStorage failure while allowing in-memory use because “Users can continue using saved locations during the current session, but their changes might be lost after reloading the page.”
+- **Concepts explained:** The custom hook can initialize reducer state from validated storage and synchronize later reducer updates; persistence errors must be visible while leaving in-memory state usable.
+- **TODO:** Implement `useLocalStorage`, storage validation, and the warning UI. The broader testing strategy is still open.
+
+## 2026-12-13 — Implement Feature 5 persistence
+
+- **Did:** Added a generic `useLocalStorage` hook that initializes reducer state from validated localStorage data and persists each reducer dispatch. Invalid or unavailable storage produces a visible warning while the reducer keeps the session usable in memory.
+- **Options considered:** Applied the preceding decision to let the hook own reducer initialization/persistence and to show non-blocking warnings for storage failures.
+- **Decision & justification:** Implemented the student's recorded choices: the hook keeps App simpler and centralizes storage logic, while warnings preserve access during the current session.
+- **Concepts explained:** Stored JSON is parsed as `unknown` and validated before use; storage read/write errors are surfaced separately from the in-memory reducer state.
+- **TODO:** Add custom-hook behavior tests after the broader testing strategy is decided.
+- **Skills used:** /review
+
+**2026-12-13 — Note:** The Feature 5 design and implementation entries were added directly by the student (not through the AI-maintained record).

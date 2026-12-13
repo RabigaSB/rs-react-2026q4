@@ -7,12 +7,14 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 
-import { useReducer, useState } from 'react';
+import { useState } from 'react';
 import WeatherCard from './components/WeatherCard/WeatherCard';
 import SearchBar from './components/SearchBar/SearchBar';
 import SavedLocationsList from './components/SavedLocationsList/SavedLocationsList';
 import { SavedLocationsReducer } from './reducers/savedLocationsReducer';
 import { useWeather } from './components/WeatherCard/useWeather';
+import { useLocalStorage } from './hooks/useLocalStorage';
+import { isSavedLocationArray } from './types/savedLocation';
 import type { Units } from './types/weather';
 import type { City } from './types/city';
 import './style.css';
@@ -21,7 +23,16 @@ export function App() {
   const [selectedCity, setSelectedCity] = useState<City | null>(null);
   const [units, setUnits] = useState<Units>('metric');
 
-  const [savedLocations, dispatch] = useReducer(SavedLocationsReducer, []);
+  const {
+    state: savedLocations,
+    dispatch,
+    storageError,
+  } = useLocalStorage(
+    'weather-dashboard:saved-locations',
+    SavedLocationsReducer,
+    [],
+    isSavedLocationArray,
+  );
 
   const { weather, loading, error, fetchedAt } = useWeather(selectedCity, units);
 
@@ -74,6 +85,13 @@ export function App() {
       <h1>Weather Dashboard</h1>
 
       <SearchBar onSearch={handleSearch} />
+
+      {storageError && (
+        <output>
+          {storageError} Saved locations are available for this session, but changes may be lost
+          after reloading.
+        </output>
+      )}
 
       {selectedCity && (
         <WeatherCard
