@@ -167,3 +167,22 @@
 - **Skills used:** /review
 
 **2026-12-13 — Note:** The Feature 5 design and implementation entries were added directly by the student (not through the AI-maintained record).
+
+## 2026-12-13 — Refactor lint-warning functions
+
+- **Did:** Chose how to split the functions exceeding Oxlint's 50-line limit; implementation is next.
+- **Options considered:** For the reducer, extract pure case helpers or split into action reducers; for App, extract the dashboard view or stateful logic; for the locations list, extract item markup or the collection-level request effect; for tests, split into focused describe groups or extract shared setup. Consider purity/testability, component responsibilities, preserving collection-level requests, and test readability. Reading: `docs/hooks.md` → `useReducer` and **Custom Hooks**; `docs/README.md` → Testing strategy.
+- **Decision & justification:** Extract reducer case helpers because “reducer has only a few actions, so keeping one switch and extracting helpers only when needed avoids unnecessary complexity.” Extract App state/handlers into a custom hook because the existing display components already separate the UI. Extract the collection request effect into a custom hook; justification still owed. Split reducer tests into focused describe groups because “it's easier to read.”
+- **Concepts explained:** Pure reducer helpers keep action transitions testable; a custom hook can group stateful dashboard or collection-request logic without changing rendered behavior.
+- **TODO:** Apply the selected refactors; the reason for extracting the collection request hook remains owed.
+
+## 2026-12-13 — Resolve Oxlint function-length warnings
+
+- **Did:** Extracted pure reducer helpers, moved dashboard state and handlers into `useDashboard`, moved collection request orchestration into `useSavedLocationRequests`, and split reducer tests into focused describe groups with a shared fixture. Existing test behaviors and assertions were retained.
+- **Options considered:** Applied the preceding refactor choices without changing runtime behavior or the collection-level request design.
+- **Decision & justification:** Implemented the selected refactors; the request-hook rationale remains owed as recorded above.
+- **Concepts explained:** Small pure helpers keep reducer transitions isolated; custom hooks can group stateful logic while components focus on composition; describe groups organize tests without changing their assertions.
+- **TODO:** None for these lint warnings.
+- **Skills used:** /review
+
+**2026-12-13 — Note:** The function-length refactor decision and implementation entries in `CHANGELOG.md` were added directly by the student (not through the AI-maintained record).
