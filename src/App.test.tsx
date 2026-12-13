@@ -93,6 +93,8 @@ describe('Weather request errors', () => {
     render(<App />);
     await searchAstana(user, 'metric');
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Weather API error: 503');
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      "We couldn't load weather data (HTTP 503). Please try again.",
+    );
   });
 });

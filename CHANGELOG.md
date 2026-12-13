@@ -216,6 +216,22 @@
 - **Decision & justification:** Wait for the delayed response-ready signal so the test verifies the late-response case instead of passing before the request completes.
 - **Concepts explained:** An asynchronous cancellation test must observe the request after its delayed completion point to prove stale results are ignored.
 - **TODO:** None.
+
+## 2026-12-13 — Improve weather API error wording
+
+- **Did:** Chose the user-facing wording policy for non-successful weather API responses; implementation is next.
+- **Options considered:** Use one friendly message, map common status codes to distinct friendly messages, or use friendly wording that retains the HTTP status. Consider clarity, retry guidance, technical detail exposure, and consistency between search weather and saved-location refresh. Reading: `docs/TASK.md` → **Feature 3** and **Feature 4**.
+- **Decision & justification:** Use friendly wording with the status — “User needs to know the error code.”
+- **Concepts explained:** The raw HTTP error string is surfaced to the UI through the weather hook and saved-location request handling.
+- **TODO:** Replace the raw API error phrase while retaining its HTTP status and verify the UI displays it clearly.
+
+## 2026-12-13 — Display friendly weather API errors
+
+- **Did:** Changed non-2xx weather responses to show “We couldn't load weather data (HTTP <status>). Please try again.” Updated App and saved-refresh assertions for the consistent message.
+- **Options considered:** Applied the preceding choice to retain the HTTP status in clearer user-facing wording.
+- **Decision & justification:** Kept the status visible because the user needs to know the error code.
+- **Concepts explained:** The same service error message flows through both the search weather hook and saved-location refresh.
+- **TODO:** None.
 - **Skills used:** /review
 
 **2026-12-13 — Note:** The function-length refactor decision and implementation entries in `CHANGELOG.md` were added directly by the student (not through the AI-maintained record).

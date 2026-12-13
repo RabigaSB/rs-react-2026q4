@@ -38,7 +38,9 @@ describe('useSavedLocationRequests completed requests', () => {
       expect(dispatch).toHaveBeenCalledWith(
         expect.objectContaining({
           type: 'FETCH_ERROR',
-          payload: expect.objectContaining({ error: 'Weather API error: 500' }),
+          payload: expect.objectContaining({
+            error: "We couldn't load weather data (HTTP 500). Please try again.",
+          }),
         }),
       );
     });

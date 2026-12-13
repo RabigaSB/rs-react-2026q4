@@ -32,7 +32,7 @@ export async function getWeather(
   });
 
   if (!response.ok) {
-    throw new Error(`Weather API error: ${response.status}`);
+    throw new Error(`We couldn't load weather data (HTTP ${response.status}). Please try again.`);
   }
 
   return response.json();
