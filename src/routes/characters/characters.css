@@ -6,6 +6,16 @@
   padding: 0;
 }
 
+.character-catalog-layout {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+
+.character-catalog-list {
+  min-width: 0;
+}
+
 .character-list__item {
   align-items: center;
   border: 1px solid currentColor;
@@ -28,4 +38,9 @@
   justify-content: center;
   list-style: none;
   padding: 0;
+}
+
+.character-detail {
+  border: 1px solid currentColor;
+  padding: 1rem;
 }

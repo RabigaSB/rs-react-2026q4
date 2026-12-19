@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { createFileRoute, Outlet, redirect, useRouter } from '@tanstack/react-router';
-import { CharacterList } from '../components/CharacterList';
-import { Pagination } from '../components/Pagination';
-import { fetchCharacters } from '../services/charactersApi';
-import type { CharacterQuery } from '../types/character';
+import { CharacterList } from '../../components/CharacterList';
+import { Pagination } from '../../components/Pagination';
+import { fetchCharacters } from '../../services/charactersApi';
+import type { CharacterQuery } from '../../types/character';
 import './characters.css';
 
 function validateCharacterSearch(search: Record<string, unknown>): CharacterQuery {
@@ -79,12 +79,17 @@ function CharactersPage() {
     <main>
       <h1>Character Catalog</h1>
       <CharacterSearchForm key={search} onSubmit={handleSearchSubmit} search={search} />
-      <CharacterList characters={results} />
-      <Pagination currentPage={page} pageCount={info.pages} search={search} />
-      <Outlet />
+      <div className="character-catalog-layout">
+        <section aria-label="Character list" className="character-catalog-list">
+          <CharacterList characters={results} query={{ page, search }} />
+          <Pagination currentPage={page} pageCount={info.pages} search={search} />
+        </section>
+        <Outlet />
+      </div>
     </main>
   );
 }
+
 export const Route = createFileRoute('/characters')({
   validateSearch: validateCharacterSearch,
   beforeLoad: ({ location, search }) => {

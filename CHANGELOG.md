@@ -95,3 +95,19 @@
 - **Decision & justification:** Implemented the student's recorded choices: query URLs support sharing; Rick and Morty provides key-free pagination/search metadata; loader data follows URL state; separate components support single responsibilities/reuse; search submits to avoid per-keystroke requests and resets page to 1; route-level status components keep states at the route; MSW provides reusable network-level mocks.
 - **Concepts explained:** `loaderDeps` makes page/search URL state determine loader requests; the app's `search` parameter maps to API `name`; canonicalization ensures page 1 is explicit; route pending/error components handle request lifecycle; MSW intercepts API calls in tests.
 - **TODO:** Feature 3 is complete. Search behavior is included; continue with Feature 4 details and nested outlet after its route/data decisions.
+
+## 2026-12-19 — Implementing master-detail route structure
+
+- **Did:** Moved the list route into `src/routes/characters/route.tsx`, added a dynamic `$id` child route, linked each character to its detail route, and rendered the parent list beside the child outlet. Added a close link and tests for selected and unselected layouts.
+- **Options considered:** Dot-named child route beside the list or a `characters/` directory; preserve or reset page/search on detail navigation. Weighed route hierarchy clarity, grouping/scalability, and retaining list context. Read Feature 4 in `docs/TASK.md`, URL-schema guidance in `docs/README.md`, and TanStack file-routing/search-param docs.
+- **Decision & justification:** Use the directory structure because it mirrors nested routing, groups related routes, and scales for character-related routes; preserve both `page` and `search` when opening/closing details to retain the current list context.
+- **Concepts explained:** The generated route tree attaches `$id` beneath `/characters`; parent loader/list stays active while the outlet renders the selected child; no child route means no selected detail.
+- **TODO:** This Feature 4-1 slice is complete. Detail data loading and presentation remain for the next slice.
+
+## 2026-12-19 — Planning the master-detail route hierarchy
+
+- **Did:** Chose a directory-based `/characters` parent with a dynamic `$id` child; keep the list in the parent and render selected detail beside it through the outlet.
+- **Options considered:** Add a dot-named child route beside the existing route or move the parent and children into a `characters/` directory. Weighed parent/child clarity, migration scope, and room for future character routes. Also chose whether detail navigation preserves page/search. Read Feature 4 in `docs/TASK.md`, the URL-schema map in `docs/README.md`, and TanStack file-routing/search-param guides.
+- **Decision & justification:** Use a `characters/` directory because it mirrors the nested routing architecture, groups related routes, and can scale to more character-related routes. Preserve both `page` and `search` query parameters when opening or closing a detail to retain list context.
+- **Concepts explained:** A dynamic child route uses its path parameter for the selected item while inheriting the parent route's search state.
+- **TODO:** Implement the directory route structure, selection links, adjacent outlet, and no-selection/selected layout tests.

@@ -56,10 +56,34 @@ it('loads the initial page and writes the default page to the URL', async () => 
   const { router } = renderCharacters('/characters');
 
   expect(await screen.findByRole('heading', { name: 'Character 1' })).toBeInTheDocument();
+  expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
   await waitFor(() => {
     expect(router.state.location.searchStr).toContain('page=1');
   });
   expect(screen.getByRole('navigation', { name: 'Character pagination' })).toBeInTheDocument();
+});
+
+it('opens a nested detail and closes it while preserving page and search', async () => {
+  const user = userEvent.setup();
+  const { router } = renderCharacters('/characters?page=2&search=rick');
+
+  expect(await screen.findByRole('heading', { name: 'rick Character 2' })).toBeInTheDocument();
+  expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
+  await user.click(screen.getByRole('link', { name: /character 2/iu }));
+
+  expect(await screen.findByRole('heading', { name: 'Character details' })).toBeInTheDocument();
+  expect(screen.getByText('Character ID: 2')).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'rick Character 2' })).toBeInTheDocument();
+  expect(router.state.location.pathname).toBe('/characters/2');
+  expect(router.state.location.search).toMatchObject({ page: 2, search: 'rick' });
+
+  await user.click(screen.getByRole('link', { name: 'Close details' }));
+
+  await waitFor(() => {
+    expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
+  });
+  expect(router.state.location.pathname).toBe('/characters');
+  expect(router.state.location.search).toMatchObject({ page: 2, search: 'rick' });
 });
 
 it('updates the URL and loaded list when a numbered page is selected', async () => {
