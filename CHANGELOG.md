@@ -104,6 +104,14 @@
 - **Concepts explained:** The generated route tree attaches `$id` beneath `/characters`; parent loader/list stays active while the outlet renders the selected child; no child route means no selected detail.
 - **TODO:** This Feature 4-1 slice is complete. Detail data loading and presentation remain for the next slice.
 
+## 2026-12-19 — Verifying browser history for details
+
+- **Did:** Added a Playwright journey that opens a character detail and verifies browser Back/Forward, URL query preservation, and synchronized master-detail rendering.
+- **Options considered:** Vitest integration coverage with TanStack memory history or Playwright coverage in a browser. Weighed route-state integration versus real browser-history behavior and Feature 8 versus Feature 9 test scope. Read the testing-strategy and E2E entries in `docs/README.md`, the existing Vitest and Playwright smoke tests, and Playwright navigation docs.
+- **Decision & justification:** Use Playwright because the student wants to verify actual browser Back/Forward behavior, URL updates, and synchronization with the rendered master-detail view.
+- **Concepts explained:** Browser history is distinct from merely asserting a router's in-memory location.
+- **TODO:** None.
+
 ## 2026-12-19 — Planning the master-detail route hierarchy
 
 - **Did:** Chose a directory-based `/characters` parent with a dynamic `$id` child; keep the list in the parent and render selected detail beside it through the outlet.
