@@ -34,8 +34,64 @@
 
 ## 2026-12-19 — Implementing the nested route layout
 
-- **Did:** Added TanStack Router with file-based routes, a shared root layout rendering `<Outlet />`, and an index route containing the existing starter page. Registered the router types and updated the smoke test for asynchronous route rendering.
+- **Did:** Added TanStack Router with file-based routes and automatic code splitting, a shared root layout rendering `<Outlet />`, and an index route containing the existing starter page. Registered the router types and updated the smoke test for asynchronous route rendering.
 - **Options considered:** React Router or TanStack Router; file-based or code-defined route tree; move the starter page to the index route or create a separate landing page. Weighed type safety, route hierarchy, and preserving the existing page. Readings: `docs/README.md`, `docs/router.md`, TanStack Router docs, and Feature 2 in `docs/TASK.md`.
 - **Decision & justification:** TanStack Router for type safety; file-based routing because the student found it suitable for a small app and flexible/scalable, citing automatic code splitting as a benefit; move the placeholder to `/` to preserve it and avoid an unnecessary page.
 - **Concepts explained:** The root route provides a shared layout; its outlet renders the matching child route, with the index route rendering at `/`.
-- **TODO:** Feature 2 is complete. Continue with Feature 3 after deciding URL-synced list and pagination behavior.
+- **TODO:** Feature 2 is complete. Feature 3 URL and data-source decisions are recorded below.
+
+## 2026-12-19 — Choosing list URL and data source
+
+- **Did:** Selected the URL representation for pagination and the paginated API; implementation is pending the data-flow plan.
+- **Options considered:** Store page in a query parameter or a path segment; use the suggested Rick and Morty API or another key-free paginated API. Weighed page defaults, coexistence with search, shareable URLs, pagination metadata, filtering, and browser access. Readings: URL-schema row in `docs/README.md`, TanStack Router search-params guide, and API section in `docs/TASK.md` / Rick and Morty API docs.
+- **Decision & justification:** Use a page query parameter because the student said it works naturally with TanStack Router search-param validation and makes filtered pages easier to share/bookmark. Use Rick and Morty because it is free, paginated, searchable/filterable, and provides page metadata.
+- **Concepts explained:** URL query parameters can represent shareable list state; paginated API metadata indicates available pages.
+- **TODO:** Fetching and component structure were decided in the following entry.
+
+## 2026-12-19 — Planning list data flow
+
+- **Did:** Selected route-loader fetching and a page container with separate list and pagination components.
+- **Options considered:** Fetch in the TanStack route loader or in a page-level hook/component; keep all UI in one route component or delegate list and pagination to child components. Weighed URL-driven loading, loading/error handling, testability, separation of responsibilities, and reuse. Reading: TanStack Router data-loading guide.
+- **Decision & justification:** Use the route loader for initial and page-dependent requests. Separate list and pagination because the student values single responsibilities, testability, reuse, and independent UI changes.
+- **Concepts explained:** URL changes can drive loader requests; the page container passes loaded data to presentation components, and search changes should reset page to 1.
+- **TODO:** Route path, search query key, and pagination-control style were decided in the following entry.
+
+## 2026-12-19 — Finalizing list route and controls
+
+- **Did:** Selected `/characters` for the list, `search` as the app-facing query key, and combined previous/next buttons with numbered page links.
+- **Options considered:** Keep the list at `/` or add `/characters`; use `search` or API-aligned `name` in the URL; use previous/next, numbered links, or both. Weighed separation from About/404 routes, app-owned URL semantics, and both adjacent and direct page navigation. Readings: URL-schema section in `docs/TASK.md`, TanStack Router search-params guide, and Rick and Morty pagination docs.
+- **Decision & justification:** Use `/characters` because the student wants separate paths for catalog, About, and not-found pages; use `search` because the app controls its URL structure; show both numbered links and previous/next because the student finds page counts and adjacent navigation useful.
+- **Concepts explained:** The app-facing `search` key can be translated to the API's `name` query parameter; numbered navigation can use the API's page-count metadata.
+- **TODO:** Search input scope was decided in the following entry.
+
+## 2026-12-19 — Including search reset in Feature 3
+
+- **Did:** Chose to include the search control and URL/filter behavior in this implementation slice so the page-reset requirement is demonstrable.
+- **Options considered:** Include the search control and behavior now, or defer the control and page-reset behavior to Feature 5. Weighed keeping features separate against demonstrating Feature 3's reset requirement. Reading: Feature 3 and Feature 5 in `docs/TASK.md`.
+- **Decision & justification:** Include search now because the task explicitly requires search changes to reset page to 1 and update the URL, which is easier to demonstrate with the control and filtering behavior present.
+- **Concepts explained:** Feature requirements can cross boundaries; a working search control makes the pagination reset interaction observable.
+- **TODO:** Search interaction, pending/error rendering, and network-mocking test approach were decided in the following entry.
+
+## 2026-12-19 — Choosing search and request states
+
+- **Did:** Selected submit-based search, TanStack route-level pending/error components, MSW for network tests, and a loading message/skeleton with an explicit error and Retry action.
+- **Options considered:** Search on every keystroke or on form submission; route-level pending/error components or page-owned states; direct `fetch` stubs or MSW. Weighed request frequency, route-level consistency, dependency/setup cost, realistic network interception, and handler reuse. Readings: TanStack Router data-loading guide, Vitest mocking guide, and MSW documentation.
+- **Decision & justification:** Submit search to avoid a request on every keystroke; keep loading/errors at the route level; use MSW for network-level, reusable realistic handlers and success/error/pagination coverage. Show loading text or skeletons and a clear error with Retry.
+- **Concepts explained:** Route pending/error components let the router manage loader states; MSW intercepts requests at the network boundary.
+- **TODO:** Search draft state was decided in the following entry.
+
+## 2026-12-19 — Choosing search draft state
+
+- **Did:** Selected a controlled search input with a local draft synchronized to committed URL search changes.
+- **Options considered:** Controlled React draft state or an uncontrolled form read through `FormData`. Weighed predictable input behavior, Back/Forward synchronization, and duplicated state. Reading: React form/state material linked from the Hooks theory in `docs/TASK.md`.
+- **Decision & justification:** Use a controlled input because the student said it provides predictable handling and synchronizes the committed query with URL navigation without duplicating URL state.
+- **Concepts explained:** A draft value can remain local while the committed search query lives in the URL.
+- **TODO:** Implemented in the following entry.
+
+## 2026-12-19 — Implementing the paginated character list
+
+- **Did:** Added a `/characters` route with validated/canonical `page` and `search` query parameters, a TanStack loader calling the Rick and Morty API, character list and combined numbered/Previous/Next pagination components, submit-based controlled search that resets to page 1, route-level loading/error UI with Retry, and MSW route tests.
+- **Options considered:** Followed the selected choices: page query parameter, Rick and Morty API, route loader, page container with child list/pagination components, `/characters` path, app-owned `search` key mapped to API `name`, both pagination styles, search control included now and submitted rather than updated on every keystroke, route-level pending/error components, MSW, controlled draft state. The file-based router plugin now enables automatic code splitting as previously chosen. Readings are recorded in the preceding decision entries.
+- **Decision & justification:** Implemented the student's recorded choices: query URLs support sharing; Rick and Morty provides key-free pagination/search metadata; loader data follows URL state; separate components support single responsibilities/reuse; search submits to avoid per-keystroke requests and resets page to 1; route-level status components keep states at the route; MSW provides reusable network-level mocks.
+- **Concepts explained:** `loaderDeps` makes page/search URL state determine loader requests; the app's `search` parameter maps to API `name`; canonicalization ensures page 1 is explicit; route pending/error components handle request lifecycle; MSW intercepts API calls in tests.
+- **TODO:** Feature 3 is complete. Search behavior is included; continue with Feature 4 details and nested outlet after its route/data decisions.
