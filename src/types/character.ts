@@ -6,6 +6,17 @@ export interface Character {
   image: string;
 }
 
+export interface CharacterLocation {
+  name: string;
+  url: string;
+}
+
+export interface CharacterDetails extends Character {
+  gender: string;
+  origin: CharacterLocation;
+  location: CharacterLocation;
+}
+
 export interface CharacterPage {
   info: {
     count: number;

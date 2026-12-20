@@ -44,3 +44,9 @@
   border: 1px solid currentColor;
   padding: 1rem;
 }
+
+.character-detail__image {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}

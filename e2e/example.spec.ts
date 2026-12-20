@@ -1,5 +1,16 @@
 import { test, expect } from '@playwright/test';
 
+const characterDetails = {
+  id: 22,
+  name: 'Rick 22',
+  status: 'Alive',
+  species: 'Human',
+  gender: 'Male',
+  image: 'https://example.com/rick.png',
+  origin: { name: 'Earth (C-137)', url: '' },
+  location: { name: 'Citadel of Ricks', url: '' },
+};
+
 // Smoke test — proves the Playwright setup works end-to-end against the built app.
 // Replace / expand with real user-journey specs as you build the app (see TASK.md, Feature 9):
 // paginate the list, open and close a detail view, search, and hit a 404.
@@ -10,6 +21,11 @@ test('app loads and shows the starting heading', async ({ page }) => {
 
 test('browser back and forward keep the character detail URL in sync', async ({ page }) => {
   await page.route('https://rickandmortyapi.com/api/character/**', async (route) => {
+    if (new URL(route.request().url()).pathname.endsWith('/22')) {
+      await route.fulfill({ json: characterDetails });
+      return;
+    }
+
     await route.fulfill({
       json: {
         info: { count: 3, pages: 3 },
@@ -31,18 +47,21 @@ test('browser back and forward keep the character detail URL in sync', async ({ 
   await page.getByRole('link', { name: /Rick 22/iu }).click();
 
   await expect(page).toHaveURL('/characters/22?page=2&search=rick');
-  await expect(page.getByRole('heading', { name: 'Character details' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Rick 22' })).toBeVisible();
+  const detailPanel = page.getByRole('complementary');
+  await expect(detailPanel.getByRole('heading', { name: 'Rick 22' })).toBeVisible();
+  await expect(detailPanel.getByText('Earth (C-137)')).toBeVisible();
+  await expect(detailPanel.getByText('Citadel of Ricks')).toBeVisible();
 
   await page.goBack();
 
   await expect(page).toHaveURL('/characters?page=2&search=rick');
   await expect(page.getByRole('heading', { name: 'Rick 22' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Character details' })).toHaveCount(0);
+  await expect(page.getByRole('complementary')).toHaveCount(0);
 
   await page.goForward();
 
   await expect(page).toHaveURL('/characters/22?page=2&search=rick');
-  await expect(page.getByRole('heading', { name: 'Character details' })).toBeVisible();
-  await expect(page.getByText('Character ID: 22')).toBeVisible();
+  await expect(
+    page.getByRole('complementary').getByRole('heading', { name: 'Rick 22' }),
+  ).toBeVisible();
 });

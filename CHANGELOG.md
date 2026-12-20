@@ -112,6 +112,14 @@
 - **Concepts explained:** Browser history is distinct from merely asserting a router's in-memory location.
 - **TODO:** None.
 
+## 2026-12-20 — Loading character details
+
+- **Did:** Added validated single-character fetching in the child route loader, loading and expanded detail views, distinct not-found/retryable-error UI, retry handling, and focused MSW tests for success, invalid/missing IDs, API failure, and switching IDs. Updated the Playwright history journey to mock and verify fetched detail data.
+- **Options considered:** Fetch directly in the child loader or reuse parent list data with a fetch fallback; show focused or expanded character fields; distinguish API 404 from other errors or use one generic error panel. Weighed direct-route behavior, freshness/request duplication, readability/context, and user clarity/recovery. Read Feature 4 in `docs/TASK.md`, TanStack's data-loading guide, and the Rick and Morty single-character API docs.
+- **Decision & justification:** Fetch in the child loader so it works even when the parent list hasn't loaded that character and keeps loading/errors/missing-character states predictable. Show gender, origin, and location in addition to the basic fields because this makes the panel useful and demonstrates real data. Treat missing characters as a distinct expected result, separate from retryable technical failures.
+- **Concepts explained:** A route loader can use a dynamic path parameter to fetch data for a directly loaded detail URL; a 404 and a transient request failure represent different user states.
+- **TODO:** None.
+
 ## 2026-12-19 — Planning the master-detail route hierarchy
 
 - **Did:** Chose a directory-based `/characters` parent with a dynamic `$id` child; keep the list in the parent and render selected detail beside it through the outlet.

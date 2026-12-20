@@ -1,7 +1,7 @@
 import { createMemoryHistory, createRouter, RouterProvider } from '@tanstack/react-router';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { http, HttpResponse } from 'msw';
+import { delay, http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 import { afterAll, afterEach, beforeAll, expect, it } from 'vitest';
 import { routeTree } from './routeTree.gen';
@@ -23,6 +23,19 @@ function characterResponse(page: number, search: string) {
   });
 }
 
+function characterDetailsResponse(id: number, name = `Character ${id}`) {
+  return HttpResponse.json({
+    id,
+    name,
+    status: 'Alive',
+    species: 'Human',
+    image: 'https://example.com/character.png',
+    gender: 'Male',
+    origin: { name: 'Earth (C-137)', url: 'https://rickandmortyapi.com/api/location/1' },
+    location: { name: 'Citadel of Ricks', url: 'https://rickandmortyapi.com/api/location/3' },
+  });
+}
+
 const server = setupServer(
   http.get(apiUrl, ({ request }) => {
     const url = new URL(request.url);
@@ -30,6 +43,10 @@ const server = setupServer(
       Number(url.searchParams.get('page')),
       url.searchParams.get('name') ?? '',
     );
+  }),
+  http.get(`${apiUrl}:id`, ({ params }) => {
+    const id = Number(params.id);
+    return characterDetailsResponse(id);
   }),
 );
 
@@ -71,9 +88,10 @@ it('opens a nested detail and closes it while preserving page and search', async
   expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
   await user.click(screen.getByRole('link', { name: /character 2/iu }));
 
-  expect(await screen.findByRole('heading', { name: 'Character details' })).toBeInTheDocument();
-  expect(screen.getByText('Character ID: 2')).toBeInTheDocument();
-  expect(screen.getByRole('heading', { name: 'rick Character 2' })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: 'Character 2' })).toBeInTheDocument();
+  expect(screen.getByText('Male', { exact: false })).toBeInTheDocument();
+  expect(screen.getByText('Earth (C-137)')).toBeInTheDocument();
+  expect(screen.getByText('Citadel of Ricks')).toBeInTheDocument();
   expect(router.state.location.pathname).toBe('/characters/2');
   expect(router.state.location.search).toMatchObject({ page: 2, search: 'rick' });
 
@@ -84,6 +102,90 @@ it('opens a nested detail and closes it while preserving page and search', async
   });
   expect(router.state.location.pathname).toBe('/characters');
   expect(router.state.location.search).toMatchObject({ page: 2, search: 'rick' });
+});
+
+it('shows a loading state and replaces old detail while switching character IDs', async () => {
+  const user = userEvent.setup();
+  server.use(
+    http.get(`${apiUrl}:id`, async ({ params }) => {
+      if (params.id === '1') {
+        await delay(500);
+      }
+      return characterDetailsResponse(Number(params.id));
+    }),
+    http.get(apiUrl, () =>
+      HttpResponse.json({
+        info: { count: 2, pages: 1 },
+        results: [
+          {
+            id: 1,
+            name: 'Character 1',
+            status: 'Alive',
+            species: 'Human',
+            image: 'https://example.com/character.png',
+          },
+          {
+            id: 2,
+            name: 'Character 2',
+            status: 'Alive',
+            species: 'Human',
+            image: 'https://example.com/character.png',
+          },
+        ],
+      }),
+    ),
+  );
+  renderCharacters('/characters?page=1');
+
+  await user.click(await screen.findByRole('link', { name: /character 1/iu }));
+  expect(screen.getByRole('status')).toHaveTextContent('Loading character details...');
+  await user.click(screen.getByRole('link', { name: /character 2/iu }));
+
+  const detailPanel = await screen.findByRole('complementary');
+  expect(detailPanel).toHaveTextContent('Character 2');
+  expect(detailPanel).not.toHaveTextContent('Character 1');
+});
+
+it('shows not-found content for a malformed character ID', async () => {
+  renderCharacters('/characters/not-a-number');
+
+  expect(await screen.findByRole('heading', { name: 'Character not found' })).toBeInTheDocument();
+});
+
+it('shows not-found content when the API returns 404 for a character ID', async () => {
+  server.use(
+    http.get(`${apiUrl}:id`, () =>
+      HttpResponse.json({ error: 'Character not found' }, { status: 404 }),
+    ),
+  );
+  renderCharacters('/characters/404');
+
+  expect(await screen.findByRole('heading', { name: 'Character not found' })).toBeInTheDocument();
+});
+
+it('shows a retryable error for API failures', async () => {
+  const user = userEvent.setup();
+  let requestCount = 0;
+  server.use(
+    http.get(`${apiUrl}:id`, () => {
+      requestCount += 1;
+      if (requestCount === 1) {
+        return HttpResponse.json({ error: 'Temporary failure' }, { status: 503 });
+      }
+      return characterDetailsResponse(1);
+    }),
+  );
+  renderCharacters('/characters/1');
+
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    'Unable to load character details. Please try again.',
+  );
+  await user.click(screen.getByRole('button', { name: 'Retry' }));
+
+  const detailPanel = await screen.findByRole('complementary');
+  expect(
+    await within(detailPanel).findByRole('heading', { name: 'Character 1' }),
+  ).toBeInTheDocument();
 });
 
 it('updates the URL and loaded list when a numbered page is selected', async () => {
