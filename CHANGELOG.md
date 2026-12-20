@@ -120,6 +120,14 @@
 - **Concepts explained:** A route loader can use a dynamic path parameter to fetch data for a directly loaded detail URL; a 404 and a transient request failure represent different user states.
 - **TODO:** None.
 
+## 2026-12-20 — Testing direct detail navigation
+
+- **Did:** Added a Playwright E2E test that opens a valid detail URL directly and verifies the selected character, detail fields, and preserved page/search query. Reused the API mock for both direct-entry and browser-history journeys.
+- **Options considered:** Test direct detail loading in Vitest/RTL integration tests, Playwright E2E, or both. Weighed route-loader/component coverage against real browser/server entry behavior. Read Feature 8 and Feature 9 in `docs/TASK.md` and the testing-strategy and E2E entries in `docs/README.md`.
+- **Decision & justification:** Playwright E2E — RTL integration tests are useful for verifying route loaders and component behavior, but they don't fully verify server entry behavior.
+- **Concepts explained:** Direct browser entry exercises the deployed/server SPA fallback in addition to router state.
+- **TODO:** None.
+
 ## 2026-12-19 — Planning the master-detail route hierarchy
 
 - **Did:** Chose a directory-based `/characters` parent with a dynamic `$id` child; keep the list in the parent and render selected detail beside it through the outlet.

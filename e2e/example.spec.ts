@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const characterDetails = {
   id: 22,
@@ -11,15 +11,7 @@ const characterDetails = {
   location: { name: 'Citadel of Ricks', url: '' },
 };
 
-// Smoke test — proves the Playwright setup works end-to-end against the built app.
-// Replace / expand with real user-journey specs as you build the app (see TASK.md, Feature 9):
-// paginate the list, open and close a detail view, search, and hit a 404.
-test('app loads and shows the starting heading', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('heading', { name: /character catalog/iu })).toBeVisible();
-});
-
-test('browser back and forward keep the character detail URL in sync', async ({ page }) => {
+async function mockCharacterApi(page: Page) {
   await page.route('https://rickandmortyapi.com/api/character/**', async (route) => {
     if (new URL(route.request().url()).pathname.endsWith('/22')) {
       await route.fulfill({ json: characterDetails });
@@ -41,6 +33,18 @@ test('browser back and forward keep the character detail URL in sync', async ({ 
       },
     });
   });
+}
+
+// Smoke test — proves the Playwright setup works end-to-end against the built app.
+// Replace / expand with real user-journey specs as you build the app (see TASK.md, Feature 9):
+// paginate the list, open and close a detail view, search, and hit a 404.
+test('app loads and shows the starting heading', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: /character catalog/iu })).toBeVisible();
+});
+
+test('browser back and forward keep the character detail URL in sync', async ({ page }) => {
+  await mockCharacterApi(page);
 
   await page.goto('/characters?page=2&search=rick');
   await expect(page.getByRole('heading', { name: 'Rick 22' })).toBeVisible();
@@ -64,4 +68,16 @@ test('browser back and forward keep the character detail URL in sync', async ({ 
   await expect(
     page.getByRole('complementary').getByRole('heading', { name: 'Rick 22' }),
   ).toBeVisible();
+});
+
+test('direct navigation loads the selected character details', async ({ page }) => {
+  await mockCharacterApi(page);
+  await page.goto('/characters/22?page=2&search=rick');
+
+  await expect(page).toHaveURL('/characters/22?page=2&search=rick');
+  await expect(page.getByRole('heading', { name: 'Rick 22' }).first()).toBeVisible();
+  const detailPanel = page.getByRole('complementary');
+  await expect(detailPanel.getByRole('heading', { name: 'Rick 22' })).toBeVisible();
+  await expect(detailPanel.getByText('Earth (C-137)')).toBeVisible();
+  await expect(detailPanel.getByText('Citadel of Ricks')).toBeVisible();
 });
