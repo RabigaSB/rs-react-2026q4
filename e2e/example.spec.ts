@@ -13,18 +13,20 @@ const characterDetails = {
 
 async function mockCharacterApi(page: Page) {
   await page.route('https://rickandmortyapi.com/api/character/**', async (route) => {
-    if (new URL(route.request().url()).pathname.endsWith('/22')) {
+    const requestUrl = new URL(route.request().url());
+    if (requestUrl.pathname.endsWith('/22')) {
       await route.fulfill({ json: characterDetails });
       return;
     }
 
+    const isMortySearch = requestUrl.searchParams.get('name') === 'morty';
     await route.fulfill({
       json: {
-        info: { count: 3, pages: 3 },
+        info: { count: isMortySearch ? 1 : 3, pages: isMortySearch ? 1 : 3 },
         results: [
           {
-            id: 22,
-            name: 'Rick 22',
+            id: isMortySearch ? 23 : 22,
+            name: isMortySearch ? 'Morty 23' : 'Rick 22',
             status: 'Alive',
             species: 'Human',
             image: 'https://example.com/rick.png',
@@ -80,4 +82,30 @@ test('direct navigation loads the selected character details', async ({ page }) 
   await expect(detailPanel.getByRole('heading', { name: 'Rick 22' })).toBeVisible();
   await expect(detailPanel.getByText('Earth (C-137)')).toBeVisible();
   await expect(detailPanel.getByText('Citadel of Ricks')).toBeVisible();
+});
+
+test('search filters the list and updates the URL from page one', async ({ page }) => {
+  await mockCharacterApi(page);
+  await page.goto('/characters?page=1');
+  await expect(page.getByRole('heading', { name: 'Rick 22' })).toBeVisible();
+
+  await page.getByRole('searchbox', { name: 'Search characters' }).fill('morty');
+  await page.getByRole('button', { name: 'Search' }).click();
+
+  await expect(page).toHaveURL(/\/characters\?page=1&search=morty$/u);
+  await expect(page.getByRole('heading', { name: 'Morty 23' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Rick 22' })).toHaveCount(0);
+});
+
+test('search from page two resets pagination and filters the list', async ({ page }) => {
+  await mockCharacterApi(page);
+  await page.goto('/characters?page=2');
+  await expect(page.getByRole('heading', { name: 'Rick 22' })).toBeVisible();
+
+  await page.getByRole('searchbox', { name: 'Search characters' }).fill('morty');
+  await page.getByRole('button', { name: 'Search' }).click();
+
+  await expect(page).toHaveURL(/\/characters\?page=1&search=morty$/u);
+  await expect(page.getByRole('heading', { name: 'Morty 23' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Rick 22' })).toHaveCount(0);
 });

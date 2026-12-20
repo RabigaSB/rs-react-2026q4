@@ -96,6 +96,14 @@
 - **Concepts explained:** `loaderDeps` makes page/search URL state determine loader requests; the app's `search` parameter maps to API `name`; canonicalization ensures page 1 is explicit; route pending/error components handle request lifecycle; MSW intercepts API calls in tests.
 - **TODO:** Feature 3 is complete. Search behavior is included; continue with Feature 4 details and nested outlet after its route/data decisions.
 
+## 2026-12-20 — Covering search journeys in E2E
+
+- **Did:** Added Playwright search journeys starting from page 1 and page 2. Both verify the URL and filtered result; the second also verifies the page resets to 1.
+- **Options considered:** Test search from page 1, test search from page 2 including the reset-to-page-1 behavior, or cover both starting states separately. Weighed user-visible URL/filter behavior and overlap with the existing RTL integration test. Read the E2E scope entry in `docs/README.md` and Features 3, 5, and 9 in `docs/TASK.md`.
+- **Decision & justification:** Both journeys as separate E2E tests. “RTL verifies component and integration logic; Playwright verifies complete browser journeys.”
+- **Concepts explained:** E2E exercises the search form, router navigation, URL, and rendered results together in the browser.
+- **TODO:** None.
+
 ## 2026-12-19 — Implementing master-detail route structure
 
 - **Did:** Moved the list route into `src/routes/characters/route.tsx`, added a dynamic `$id` child route, linked each character to its detail route, and rendered the parent list beside the child outlet. Added a close link and tests for selected and unselected layouts.
