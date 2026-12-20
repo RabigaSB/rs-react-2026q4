@@ -104,6 +104,14 @@
 - **Concepts explained:** E2E exercises the search form, router navigation, URL, and rendered results together in the browser.
 - **TODO:** None.
 
+## 2026-12-20 — Planning the About page
+
+- **Did:** Added a top-level `/about` route with the student-provided title and bio and a link to the RS School React course. Added an About link in the shared root navigation and an RTL integration test for route access and page content.
+- **Options considered:** Make About a sibling route or nest it under `/characters`; place the navigation link in the shared root layout or only on the catalog page. Weighed route hierarchy, whether the character list should remain visible, and navigation availability. Read Feature 6 in `docs/TASK.md` and TanStack file-based routing documentation.
+- **Decision & justification:** Use a top-level `/about` sibling and shared-root navigation so users can access About from any page.
+- **Concepts explained:** A top-level file-based route is rendered as a root-layout sibling rather than as content inside the character-list route.
+- **TODO:** None.
+
 ## 2026-12-19 — Implementing master-detail route structure
 
 - **Did:** Moved the list route into `src/routes/characters/route.tsx`, added a dynamic `$id` child route, linked each character to its detail route, and rendered the parent list beside the child outlet. Added a close link and tests for selected and unselected layouts.

@@ -69,6 +69,28 @@ function renderCharacters(path: string) {
   };
 }
 
+it('navigates to the About page from shared navigation', async () => {
+  const user = userEvent.setup();
+  renderCharacters('/characters?page=1');
+
+  expect(await screen.findByRole('heading', { name: 'Character 1' })).toBeInTheDocument();
+  await user.click(screen.getByRole('link', { name: 'About' }));
+
+  expect(await screen.findByRole('heading', { name: 'About' })).toBeInTheDocument();
+  expect(
+    screen.getByRole('heading', { name: 'Rick and Morty Character Explorer' }),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText(
+      'Explore characters from the Rick and Morty universe. Discover their origins, species, status, and locations through an interactive character catalog.',
+    ),
+  ).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'RS School React course' })).toHaveAttribute(
+    'href',
+    'https://rs.school/courses/reactjs',
+  );
+});
+
 it('loads the initial page and writes the default page to the URL', async () => {
   const { router } = renderCharacters('/characters');
 

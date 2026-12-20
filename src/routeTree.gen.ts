@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root';
 import { Route as IndexRouteImport } from './routes/index';
+import { Route as AboutRouteImport } from './routes/about';
 import { Route as CharactersRouteRouteImport } from './routes/characters/route';
 import { Route as CharactersIdRouteImport } from './routes/characters/$id';
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any);
 const CharactersRouteRoute = CharactersRouteRouteImport.update({
@@ -32,30 +38,34 @@ const CharactersIdRoute = CharactersIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute;
   '/characters': typeof CharactersRouteRouteWithChildren;
+  '/about': typeof AboutRoute;
   '/characters/$id': typeof CharactersIdRoute;
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute;
   '/characters': typeof CharactersRouteRouteWithChildren;
+  '/about': typeof AboutRoute;
   '/characters/$id': typeof CharactersIdRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/': typeof IndexRoute;
   '/characters': typeof CharactersRouteRouteWithChildren;
+  '/about': typeof AboutRoute;
   '/characters/$id': typeof CharactersIdRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: '/' | '/characters' | '/characters/$id';
+  fullPaths: '/' | '/characters' | '/about' | '/characters/$id';
   fileRoutesByTo: FileRoutesByTo;
-  to: '/' | '/characters' | '/characters/$id';
-  id: '__root__' | '/' | '/characters' | '/characters/$id';
+  to: '/' | '/characters' | '/about' | '/characters/$id';
+  id: '__root__' | '/' | '/characters' | '/about' | '/characters/$id';
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
   CharactersRouteRoute: typeof CharactersRouteRouteWithChildren;
+  AboutRoute: typeof AboutRoute;
 }
 
 declare module '@tanstack/react-router' {
@@ -65,6 +75,13 @@ declare module '@tanstack/react-router' {
       path: '/';
       fullPath: '/';
       preLoaderRoute: typeof IndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/about': {
+      id: '/about';
+      path: '/about';
+      fullPath: '/about';
+      preLoaderRoute: typeof AboutRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/characters': {
@@ -99,6 +116,7 @@ const CharactersRouteRouteWithChildren = CharactersRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CharactersRouteRoute: CharactersRouteRouteWithChildren,
+  AboutRoute: AboutRoute,
 };
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
