@@ -1,0 +1,93 @@
+.landing-page {
+  align-items: center;
+  background: #fff7e8;
+  display: grid;
+  min-height: 75vh;
+  padding: clamp(1rem, 5vw, 4rem);
+}
+
+.landing-hero {
+  background: #ffedf4;
+  border: 0.25rem solid #fff;
+  border-radius: 2rem;
+  box-shadow: 0 1.5rem 4rem rgb(89 54 133 / 14%);
+  justify-self: center;
+  max-width: 62rem;
+  overflow: hidden;
+  padding: clamp(1.5rem, 7vw, 5rem);
+  isolation: isolate;
+  position: relative;
+  width: 100%;
+}
+
+.landing-hero::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ed6ca5' d='M16 3 19.5 12.5 29 16 19.5 19.5 16 29 12.5 19.5 3 16 12.5 12.5Z'/%3E%3Cpath fill='%237147d8' d='M48 38 50.5 45.5 58 48 50.5 50.5 48 58 45.5 50.5 38 48 45.5 45.5Z'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 4rem 4rem;
+  content: '';
+  inset: 0;
+  opacity: 0.5;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
+.landing-hero__content {
+  background: rgb(255 255 255 / 88%);
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: 1.5rem;
+  margin-inline: auto;
+  max-width: 38rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+
+.landing-hero__content h1 {
+  color: #38285f;
+  font-size: clamp(2.25rem, 7vw, 4.5rem);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.landing-hero__content p {
+  color: #57466e;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  margin: 1rem 0 2rem;
+}
+
+.landing-hero__cta {
+  background: #7147d8;
+  border: 3px solid #7147d8;
+  border-radius: 999px;
+  box-shadow: 0 0.5rem 0 #4f2ba7;
+  color: #fff;
+  display: inline-flex;
+  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+  font-weight: 700;
+  justify-content: center;
+  padding: 1rem 2rem;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.landing-hero__cta:hover {
+  background: #5e35c2;
+  box-shadow: 0 0.25rem 0 #4f2ba7;
+  transform: translateY(0.25rem);
+}
+
+.landing-hero__cta:focus-visible {
+  outline: 3px solid #38285f;
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-hero__cta {
+    transition: none;
+  }
+}
