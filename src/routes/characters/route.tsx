@@ -18,7 +18,7 @@ function validateCharacterSearch(search: Record<string, unknown>): CharacterQuer
 
 function CharactersPending() {
   return (
-    <main aria-live="polite">
+    <main aria-live="polite" className="character-page">
       <p>Loading characters...</p>
     </main>
   );
@@ -28,7 +28,7 @@ function CharactersError() {
   const router = useRouter();
 
   return (
-    <main>
+    <main className="character-page">
       <p role="alert">Unable to load characters. Please try again.</p>
       <button onClick={() => void router.invalidate()} type="button">
         Retry
@@ -76,7 +76,7 @@ function CharactersPage() {
   }
 
   return (
-    <main>
+    <main className="character-page">
       <h1>Character Catalog</h1>
       <CharacterSearchForm key={search} onSubmit={handleSearchSubmit} search={search} />
       <div className="character-catalog-layout">

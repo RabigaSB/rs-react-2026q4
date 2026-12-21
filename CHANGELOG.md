@@ -239,3 +239,19 @@
 - **Decision & justification:** Use gray bold links because “it should not be attentive.”
 - **Concepts explained:** A muted text color can lower visual emphasis while a darker hover state still signals interactivity.
 - **TODO:** None. `pnpm test -- src/characters.test.tsx`, `pnpm lint`, `pnpm format`, and `pnpm build` pass.
+
+## 2026-12-22 — Positioning character details as an overlay
+
+- **Did:** Selected an absolute detail-panel overlay anchored to the catalog container.
+- **Options considered:** Overlay the list, position an absolute side panel while reserving space, or fix the panel to the viewport. Weighed list visibility, Feature 4's beside-the-list requirement, and narrow-screen behavior. Reviewed `src/routes/characters/route.tsx`, `src/routes/characters/$id.tsx`, and Feature 4 in `docs/TASK.md`.
+- **Decision & justification:** Use the absolute overlay because “it's more userflriendly.”
+- **Concepts explained:** Absolute positioning anchors the detail panel to a positioned containing block and removes it from normal layout flow.
+- **TODO:** None. Responsive sizing is included; route behavior remains unchanged.
+
+## 2026-12-22 — Choosing character-page color accents
+
+- **Did:** Selected pastel row/panel accents and colored controls, without adding status dots.
+- **Options considered:** Add pastel row/panel accents and colored controls, use colored status dots only, or use both. Weighed status scanability against visual clutter and consistency with the existing palette. Reviewed `src/components/CharacterList.tsx` and `src/routes/characters/characters.css`.
+- **Decision & justification:** Use pastel accents and controls because “there are too many elements.”
+- **Concepts explained:** Color can establish hierarchy through surfaces and actions without adding extra decorative markers.
+- **TODO:** None. `pnpm test -- src/characters.test.tsx`, `pnpm lint`, `pnpm format`, and `pnpm build` pass.
