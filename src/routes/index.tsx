@@ -1,14 +1,18 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
+import './index.css';
 
 function IndexPage() {
   return (
-    <main>
-      <h1>Character Catalog — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+    <main className="landing-page">
+      <section aria-labelledby="landing-title" className="landing-hero">
+        <div className="landing-hero__content">
+          <h1 id="landing-title">Character Catalog</h1>
+          <p>Let&apos;s explore</p>
+          <Link className="landing-hero__cta" search={{ page: 1, search: '' }} to="/characters">
+            Explore the multiverse
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }

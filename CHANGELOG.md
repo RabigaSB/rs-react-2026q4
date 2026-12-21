@@ -175,3 +175,51 @@
 - **Decision & justification:** Test both pagination controls because this provides more complete coverage of the pagination feature and catches potential URL synchronization issues. Extend the existing detail journey to avoid unnecessary test duplication while verifying the complete master-detail interaction.
 - **Concepts explained:** E2E checks user-visible journeys across controls, URL state, and rendered results; browser Back/Forward does not replace checking the explicit close control.
 - **TODO:** None.
+
+## 2026-12-21 — Adding characters links from the landing page
+
+- **Did:** Added a `/characters` link to the root-page content and shared navigation. Both links provide the required `page` and `search` route parameters; added navigation tests for each entry point.
+- **Options considered:** Add the link only in the root-page content, only in shared navigation, or in both places. Weighed landing-page guidance, availability across routes, and avoiding duplicate navigation. Read Features 2 and 6 in `docs/TASK.md`.
+- **Decision & justification:** Add both links “so that it's easy to access.”
+- **Concepts explained:** The shared root navigation remains visible across routes, while root-page content is shown only at `/`.
+- **TODO:** None. `pnpm test -- src/characters.test.tsx`, `pnpm lint`, `pnpm format`, and `pnpm build` pass.
+
+## 2026-12-22 — Choosing the app visual direction
+
+- **Did:** Selected a whole-app styling scope and a bright, playful visual direction; began with the landing-page hero, with remaining route styling to follow.
+- **Options considered:** Style only the landing page, the landing page plus shared header, or all routes; use a light minimal, bright playful, or dark cosmic direction. Weighed visual consistency, readability/contrast, and how much of the existing catalog UI should change. Read Technical Requirements in `docs/TASK.md` and inspected `src/routes/characters/characters.css`.
+- **Decision & justification:** Style the whole app in a bright, playful direction because “it's trending.”
+- **Concepts explained:** Shared/global CSS can establish consistent design tokens and components across separate routes.
+- **TODO:** Style the shared header and remaining routes in later slices.
+
+## 2026-12-22 — Planning the landing-page hero
+
+- **Did:** Implemented the landing-page hero with one prominent “Explore the multiverse” button and the selected star-pattern background.
+- **Options considered:** Start with shared design tokens/base styles, the shared header, the landing-page hero, or the character cards/list. Weighed reusable groundwork against the first visible improvement. Reviewed `src/routes/index.tsx`, `src/routes/__root.tsx`, and `src/routes/characters/characters.css`.
+- **Decision & justification:** Start with the landing-page hero: “There should be one big button. Explore the multiverse. And some cute background.”
+- **Concepts explained:** The landing route can have its own hero treatment while keeping the route and link behavior unchanged.
+- **TODO:** None.
+
+## 2026-12-22 — Choosing the landing-page pattern
+
+- **Did:** Applied a repeating playful pattern with 50% transparency to the landing-page hero background.
+- **Options considered:** A soft gradient with abstract blobs, a repeating playful pattern, or a pastel surface with decorative shapes. Weighed readability, responsiveness, and CSS maintenance. Read the plain-CSS requirement in `docs/TASK.md`.
+- **Decision & justification:** Use a repeating pattern; “it should be half transparent.”
+- **Concepts explained:** A decorative background layer can add texture while its transparency keeps the hero content legible.
+- **TODO:** None.
+
+## 2026-12-22 — Choosing the hero pattern motif
+
+- **Did:** Implemented tiny stars in the landing-page's repeating, 50%-transparent background pattern.
+- **Options considered:** Polka dots, tiny stars, or orbit/ring shapes. Weighed playful character against keeping the heading and CTA readable. Read the plain-CSS requirement in `docs/TASK.md`.
+- **Decision & justification:** Use stars because “it fits with charecters.”
+- **Concepts explained:** The decorative star pattern will be hidden from assistive technology while the heading and navigation link remain semantic.
+- **TODO:** None. `pnpm test -- src/characters.test.tsx`, `pnpm lint`, `pnpm format`, and `pnpm build` pass.
+
+## 2026-12-22 — Rendering the star pattern with CSS
+
+- **Did:** Moved the decorative stars out of JSX into a CSS pseudo-element with a repeating SVG background.
+- **Options considered:** Keep `aria-hidden` star elements in JSX or render the repeating pattern with CSS. Weighed whether the stars carry meaning, component clarity, and ease of styling. Reviewed `src/routes/index.tsx` and `src/routes/index.css`.
+- **Decision & justification:** Render stars in CSS “because its style elements.”
+- **Concepts explained:** A CSS pseudo-element can add decoration without adding non-semantic content to the component markup.
+- **TODO:** None. `pnpm test -- src/characters.test.tsx`, `pnpm lint`, `pnpm format`, and `pnpm build` pass.

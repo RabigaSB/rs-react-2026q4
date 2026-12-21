@@ -15,6 +15,9 @@ function RootLayout() {
     <div className="app-layout">
       <header>
         <nav aria-label="Primary navigation">
+          <Link to="/characters" search={{ page: 1, search: '' }}>
+            Characters
+          </Link>
           <Link to="/about">About</Link>
         </nav>
       </header>

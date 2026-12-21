@@ -97,6 +97,21 @@ it('navigates to the About page from shared navigation', async () => {
     'href',
     'https://rs.school/courses/reactjs',
   );
+
+  await user.click(screen.getByRole('link', { name: 'Characters' }));
+  expect(await screen.findByRole('heading', { name: 'Character 1' })).toBeInTheDocument();
+});
+
+it('navigates to the character list from the landing-page link', async () => {
+  const user = userEvent.setup();
+  renderCharacters('/');
+
+  expect(await screen.findByRole('heading', { name: /character catalog/iu })).toBeInTheDocument();
+  const charactersLink = screen.getByRole('link', { name: 'Explore the multiverse' });
+  expect(charactersLink).toHaveAttribute('href', '/characters?page=1&search=');
+  await user.click(charactersLink);
+
+  expect(await screen.findByRole('heading', { name: 'Character 1' })).toBeInTheDocument();
 });
 
 it('loads the initial page and writes the default page to the URL', async () => {
