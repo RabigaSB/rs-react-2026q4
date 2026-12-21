@@ -255,3 +255,19 @@
 - **Decision & justification:** Use pastel accents and controls because “there are too many elements.”
 - **Concepts explained:** Color can establish hierarchy through surfaces and actions without adding extra decorative markers.
 - **TODO:** None. `pnpm test -- src/characters.test.tsx`, `pnpm lint`, `pnpm format`, and `pnpm build` pass.
+
+## 2026-12-22 — Mounting the router at the GitHub Pages base path
+
+- **Did:** Set TanStack Router's `basepath` to `/rs-react-2026q4`; Vite's existing asset `base` is `/rs-react-2026q4/`.
+- **Options considered:** Set the router basepath directly, or introduce a shared constant for both router and Vite. Weighed smaller changes against keeping the values synchronized if the repository path changes. Reviewed the TanStack Router `basepath` option and Vite's `base` option.
+- **Decision & justification:** Set the router basepath directly because “it needs smaller changes.”
+- **Concepts explained:** Vite's base prefixes built asset URLs; TanStack Router's basepath mounts route URLs at a subpath.
+- **TODO:** None for base-path configuration. Nested-route reload fallback on GitHub Pages is separate.
+
+## 2026-12-22 — Keeping local E2E URLs at the root
+
+- **Did:** Configured a separate local E2E build mode with a root base path; the production build remains prefixed.
+- **Options considered:** Prefix E2E paths and expectations with `/rs-react-2026q4`, or use a separate root-based E2E build while deployment keeps the repository prefix. Weighed matching the deployed URL against keeping local test URLs unchanged. Reviewed Feature 9 in `docs/TASK.md` and the Playwright resource in `docs/README.md`.
+- **Decision & justification:** Keep E2E at the root because “it doesnt affect the url.”
+- **Concepts explained:** A build mode can configure router paths and static asset paths independently for local E2E versus deployment.
+- **TODO:** None. `pnpm test` (13 tests), `pnpm e2e` (7 tests), `pnpm lint`, `pnpm format`, and `pnpm build` pass; generated production assets use `/rs-react-2026q4/`.

@@ -161,7 +161,7 @@
   color: #5e35c2;
 }
 
-.pagination span[aria-current="page"] {
+.pagination span[aria-current='page'] {
   background: #7147d8;
   border-radius: 0.5rem;
   color: #fff;

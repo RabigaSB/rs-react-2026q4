@@ -18,8 +18,8 @@ import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
 
 // https://vite.dev/config/
-export default defineConfig({
-  base: '/rs-react-2026q4/',
+export default defineConfig(({ mode }) => ({
+  base: mode === 'e2e' ? '/' : '/rs-react-2026q4/',
   plugins: [
     tanstackRouter({
       target: 'react',
@@ -50,4 +50,4 @@ export default defineConfig({
       exclude: ['src/main.tsx', 'src/vite-env.d.ts', '**/*.config.*', '**/*.test.{ts,tsx}'],
     },
   },
-});
+}));

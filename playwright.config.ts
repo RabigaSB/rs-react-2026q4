@@ -30,7 +30,7 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   // E2E runs against the production build, matching how the app is graded.
   webServer: {
-    command: `pnpm build && pnpm preview --port ${PORT}`,
+    command: `pnpm exec tsc --noEmit && pnpm exec vite build --mode e2e && pnpm exec vite preview --mode e2e --port ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
