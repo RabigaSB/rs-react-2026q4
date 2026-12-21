@@ -1,0 +1,1 @@
+import{t as e}from"./useRouter-ChyvAOCT.js";import{o as t}from"./index-Cktco_7V.js";var n=t();function r(){let t=e();return(0,n.jsxs)(`main`,{children:[(0,n.jsx)(`p`,{role:`alert`,children:`Unable to load characters. Please try again.`}),(0,n.jsx)(`button`,{onClick:()=>void t.invalidate(),type:`button`,children:`Retry`})]})}export{r as errorComponent};
