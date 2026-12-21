@@ -167,3 +167,11 @@
 - **Decision & justification:** Use a `characters/` directory because it mirrors the nested routing architecture, groups related routes, and can scale to more character-related routes. Preserve both `page` and `search` query parameters when opening or closing a detail to retain list context.
 - **Concepts explained:** A dynamic child route uses its path parameter for the selected item while inheriting the parent route's search state.
 - **TODO:** Implement the directory route structure, selection links, adjacent outlet, and no-selection/selected layout tests.
+
+## 2026-12-21 — Completing E2E journey coverage
+
+- **Did:** Added a Playwright pagination journey covering numbered links and Next/Previous, asserting URL page state and visible results. Extended the existing detail journey to exercise the Close details link before verifying browser Back/Forward.
+- **Options considered:** Cover numbered pagination, Previous/Next, or both; test closing in a separate journey or extend the existing detail navigation journey. Weighed user-visible control coverage, URL synchronization, and duplicated setup. Read Feature 9 in `docs/TASK.md` and the E2E scope guidance in `docs/README.md`.
+- **Decision & justification:** Test both pagination controls because this provides more complete coverage of the pagination feature and catches potential URL synchronization issues. Extend the existing detail journey to avoid unnecessary test duplication while verifying the complete master-detail interaction.
+- **Concepts explained:** E2E checks user-visible journeys across controls, URL state, and rendered results; browser Back/Forward does not replace checking the explicit close control.
+- **TODO:** None.
