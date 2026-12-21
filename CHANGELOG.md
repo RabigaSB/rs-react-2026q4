@@ -120,6 +120,14 @@
 - **Concepts explained:** A router not-found component handles unmatched paths through router-level fallback behavior.
 - **TODO:** None.
 
+## 2026-12-21 — Verifying unit test coverage
+
+- **Did:** Audited Feature 8 against the existing Vitest/RTL suite and coverage configuration; confirmed tests cover routing, pagination, details, and mocked network requests, with all thresholds passing. No test implementation changes were needed.
+- **Options considered:** Extend the existing suite only if a stated Feature 8 behavior or threshold was missing. Reviewed Feature 8 in `docs/TASK.md`, `src/characters.test.tsx`, `vite.config.ts`, and the previously recorded MSW test strategy.
+- **Decision & justification:** Retain the current suite because it already covers the required behaviors and exceeds the configured minimum coverage thresholds.
+- **Concepts explained:** Coverage thresholds are enforced by the Vitest coverage command, and MSW intercepts API calls at the network boundary.
+- **TODO:** None.
+
 ## 2026-12-19 — Implementing master-detail route structure
 
 - **Did:** Moved the list route into `src/routes/characters/route.tsx`, added a dynamic `$id` child route, linked each character to its detail route, and rendered the parent list beside the child outlet. Added a close link and tests for selected and unselected layouts.
