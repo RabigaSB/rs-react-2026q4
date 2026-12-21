@@ -7,7 +7,6 @@ function IndexPage() {
       <section aria-labelledby="landing-title" className="landing-hero">
         <div className="landing-hero__content">
           <h1 id="landing-title">Character Catalog</h1>
-          <p>Let&apos;s explore</p>
           <Link className="landing-hero__cta" search={{ page: 1, search: '' }} to="/characters">
             Explore the multiverse
           </Link>

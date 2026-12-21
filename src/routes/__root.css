@@ -1,0 +1,39 @@
+.app-layout > header {
+  background: #fff;
+  border-bottom: 1px solid #e8e5ee;
+}
+
+.app-layout > header > nav {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding: 0.85rem clamp(1rem, 5vw, 3rem);
+}
+
+.app-layout > header > nav > a {
+  border-radius: 999px;
+  color: #5b5963;
+  font-weight: 700;
+  padding: 0.55rem 0.9rem;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.app-layout > header > nav > a:hover {
+  color: #30284c;
+}
+
+.app-layout > header > nav > a:focus-visible {
+  outline: 3px solid #7147d8;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-layout > header > nav > a {
+    transition: none;
+  }
+}

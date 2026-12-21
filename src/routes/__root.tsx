@@ -1,4 +1,5 @@
 import { createRootRoute, Link, Outlet } from '@tanstack/react-router';
+import './__root.css';
 
 function NotFoundPage() {
   return (

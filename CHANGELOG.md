@@ -186,7 +186,7 @@
 
 ## 2026-12-22 — Choosing the app visual direction
 
-- **Did:** Selected a whole-app styling scope and a bright, playful visual direction; began with the landing-page hero, with remaining route styling to follow.
+- **Did:** Selected a whole-app styling scope and a bright, playful visual direction; styled the landing-page hero and shared header, with remaining route styling to follow.
 - **Options considered:** Style only the landing page, the landing page plus shared header, or all routes; use a light minimal, bright playful, or dark cosmic direction. Weighed visual consistency, readability/contrast, and how much of the existing catalog UI should change. Read Technical Requirements in `docs/TASK.md` and inspected `src/routes/characters/characters.css`.
 - **Decision & justification:** Style the whole app in a bright, playful direction because “it's trending.”
 - **Concepts explained:** Shared/global CSS can establish consistent design tokens and components across separate routes.
@@ -222,4 +222,20 @@
 - **Options considered:** Keep `aria-hidden` star elements in JSX or render the repeating pattern with CSS. Weighed whether the stars carry meaning, component clarity, and ease of styling. Reviewed `src/routes/index.tsx` and `src/routes/index.css`.
 - **Decision & justification:** Render stars in CSS “because its style elements.”
 - **Concepts explained:** A CSS pseudo-element can add decoration without adding non-semantic content to the component markup.
+- **TODO:** None. `pnpm test -- src/characters.test.tsx`, `pnpm lint`, `pnpm format`, and `pnpm build` pass.
+
+## 2026-12-22 — Planning the shared header style
+
+- **Did:** Styled the shared header as a full-width white bar with bold gray links that darken on hover.
+- **Options considered:** Use a full-width bar, a floating rounded navigation panel, or a compact flat header with colorful link buttons. Weighed consistency with the hero, visual prominence, readability, and narrow-screen behavior. Reviewed `src/routes/__root.tsx` and `src/routes/index.css`.
+- **Decision & justification:** Use a white full-width bar with secondary-color links and a darker hover state because “there are two links with secondary color. on hover it's darker. background is white.”
+- **Concepts explained:** The shared root header persists across routes, so its navigation styling applies site-wide.
+- **TODO:** None.
+
+## 2026-12-22 — Choosing the header link color
+
+- **Did:** Applied bold gray text to the two header links, with a darker hover color and visible keyboard focus.
+- **Options considered:** Reuse the hero's pink accent, reuse the CTA's purple, or define a new secondary shade. Weighed contrast against white, consistency with the hero, and navigation emphasis. Reviewed the colors in `src/routes/index.css`.
+- **Decision & justification:** Use gray bold links because “it should not be attentive.”
+- **Concepts explained:** A muted text color can lower visual emphasis while a darker hover state still signals interactivity.
 - **TODO:** None. `pnpm test -- src/characters.test.tsx`, `pnpm lint`, `pnpm format`, and `pnpm build` pass.
