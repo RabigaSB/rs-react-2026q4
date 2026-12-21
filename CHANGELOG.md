@@ -112,6 +112,14 @@
 - **Concepts explained:** A top-level file-based route is rendered as a root-layout sibling rather than as content inside the character-list route.
 - **TODO:** None.
 
+## 2026-12-20 — Planning the 404 page
+
+- **Did:** Added a root-level TanStack `notFoundComponent` with a clear 404 message and router link back to `/`. Added RTL and Playwright coverage for an unknown path and return navigation.
+- **Options considered:** Configure the root not-found boundary or add a file-based catch-all route. Considered central unmatched-path handling versus introducing an additional route, plus the destination users should return to. Read Feature 7 in `docs/TASK.md` and the TanStack not-found guide.
+- **Decision & justification:** Use a root `notFoundComponent` and link to `/` because it handles unmatched URLs centrally without adding an unnecessary catch-all route.
+- **Concepts explained:** A router not-found component handles unmatched paths through router-level fallback behavior.
+- **TODO:** None.
+
 ## 2026-12-19 — Implementing master-detail route structure
 
 - **Did:** Moved the list route into `src/routes/characters/route.tsx`, added a dynamic `$id` child route, linked each character to its detail route, and rendered the parent list beside the child outlet. Added a close link and tests for selected and unselected layouts.

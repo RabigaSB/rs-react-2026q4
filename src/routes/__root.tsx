@@ -1,5 +1,15 @@
 import { createRootRoute, Link, Outlet } from '@tanstack/react-router';
 
+function NotFoundPage() {
+  return (
+    <main>
+      <h1>404 — Page not found</h1>
+      <p>The page you’re looking for doesn’t exist.</p>
+      <Link to="/">Return to the app</Link>
+    </main>
+  );
+}
+
 function RootLayout() {
   return (
     <div className="app-layout">
@@ -15,4 +25,5 @@ function RootLayout() {
 
 export const Route = createRootRoute({
   component: RootLayout,
+  notFoundComponent: NotFoundPage,
 });

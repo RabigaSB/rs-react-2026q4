@@ -45,6 +45,15 @@ test('app loads and shows the starting heading', async ({ page }) => {
   await expect(page.getByRole('heading', { name: /character catalog/iu })).toBeVisible();
 });
 
+test('unknown paths show a 404 and link back to the app', async ({ page }) => {
+  await page.goto('/this-path-does-not-exist');
+
+  await expect(page.getByRole('heading', { name: '404 — Page not found' })).toBeVisible();
+  await page.getByRole('link', { name: 'Return to the app' }).click();
+  await expect(page).toHaveURL('/');
+  await expect(page.getByRole('heading', { name: /character catalog/iu })).toBeVisible();
+});
+
 test('browser back and forward keep the character detail URL in sync', async ({ page }) => {
   await mockCharacterApi(page);
 

@@ -69,6 +69,14 @@ function renderCharacters(path: string) {
   };
 }
 
+it('shows a not-found page with a link back to the app for unknown paths', async () => {
+  renderCharacters('/this-path-does-not-exist');
+
+  expect(await screen.findByRole('heading', { name: '404 — Page not found' })).toBeInTheDocument();
+  expect(screen.getByText('The page you’re looking for doesn’t exist.')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Return to the app' })).toHaveAttribute('href', '/');
+});
+
 it('navigates to the About page from shared navigation', async () => {
   const user = userEvent.setup();
   renderCharacters('/characters?page=1');
