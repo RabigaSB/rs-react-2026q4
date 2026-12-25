@@ -10,6 +10,7 @@ import {
 } from './store/selectors';
 import type { CartDetails } from './store/selectors';
 import type { Product } from './types/product';
+import './app.css';
 
 interface ProductListProps {
   products: Product[];
@@ -19,17 +20,32 @@ interface ProductListProps {
 function ProductList({ products, onAdd }: ProductListProps) {
   return (
     <section aria-label="Products">
-      <h2>Products</h2>
-      {products.map((product) => (
-        <article key={product.id}>
-          <img src={product.image} alt="" width="120" height="120" />
-          <h3>{product.title}</h3>
-          <p>${product.price.toFixed(2)}</p>
-          <button type="button" onClick={() => onAdd(product.id)}>
-            Add to cart
-          </button>
-        </article>
-      ))}
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">Curated essentials</p>
+          <h2>Products</h2>
+        </div>
+        <span className="product-count">{products.length} items</span>
+      </div>
+      <div className="product-grid">
+        {products.map((product) => (
+          <article className="product-card" key={product.id}>
+            <div className="product-image">
+              <img src={product.image} alt={product.title} />
+            </div>
+            <div className="product-content">
+              <p className="product-category">{product.category}</p>
+              <h3>{product.title}</h3>
+              <div className="product-footer">
+                <p className="product-price">${product.price.toFixed(2)}</p>
+                <button className="add-button" type="button" onClick={() => onAdd(product.id)}>
+                  Add to cart
+                </button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
@@ -44,27 +60,49 @@ interface CartSummaryProps {
 
 function CartSummary({ items, itemCount, total, onQuantityChange, onRemove }: CartSummaryProps) {
   return (
-    <aside aria-label="Cart summary">
-      <h2>Cart ({itemCount})</h2>
-      {items.map((item) => (
-        <article key={item.id}>
-          <h3>{item.product.title}</h3>
-          <label>
-            Quantity
-            <input
-              type="number"
-              min="1"
-              value={item.quantity}
-              onChange={(event) => onQuantityChange(item.id, Number(event.target.value))}
-            />
-          </label>
-          <p>Subtotal: ${item.subtotal.toFixed(2)}</p>
-          <button type="button" onClick={() => onRemove(item.id)}>
-            Remove
-          </button>
-        </article>
-      ))}
-      <p>Total: ${total.toFixed(2)}</p>
+    <aside aria-label="Cart summary" className="cart-row">
+      <div className="cart-panel">
+        <div className="cart-heading">
+          <div>
+            <p className="eyebrow">Your order</p>
+            <h2>Cart</h2>
+          </div>
+          <span className="cart-count">{itemCount}</span>
+        </div>
+        {items.length === 0 ? (
+          <p className="empty-cart">Your cart is empty.</p>
+        ) : (
+          <div className="cart-items">
+            {items.map((item) => (
+              <article className="cart-item" key={item.id}>
+                <img src={item.product.image} alt="" />
+                <div className="cart-item-details">
+                  <h3>{item.product.title}</h3>
+                  <p className="cart-subtotal">${item.subtotal.toFixed(2)}</p>
+                  <div className="cart-controls">
+                    <label>
+                      <span>Qty</span>
+                      <input
+                        type="number"
+                        min="1"
+                        value={item.quantity}
+                        onChange={(event) => onQuantityChange(item.id, Number(event.target.value))}
+                      />
+                    </label>
+                    <button type="button" onClick={() => onRemove(item.id)}>
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+        <div className="cart-total">
+          <span>Total</span>
+          <strong>${total.toFixed(2)}</strong>
+        </div>
+      </div>
     </aside>
   );
 }
@@ -83,23 +121,39 @@ export function App() {
   }, [dispatch]);
 
   return (
-    <main>
-      <h1>Mini-shop</h1>
+    <div className="app-shell">
+      <header className="site-header">
+        <a className="brand" href="/" aria-label="Mini-shop home">
+          <span className="brand-mark">M</span>
+          <span>Mini-shop</span>
+        </a>
+        <div className="header-cart" aria-label={`${cartItemCount} items in cart`}>
+          <span>Cart</span>
+          <strong>{cartItemCount}</strong>
+        </div>
+      </header>
 
-      {productsStatus === 'loading' && <p>Loading products...</p>}
-      {productsStatus === 'failed' && <p role="alert">{productsError}</p>}
+      <main className="shop-layout">
+        <div className="catalog">
+          {productsStatus === 'loading' && <p className="status-message">Loading products...</p>}
+          {productsStatus === 'failed' && (
+            <p className="status-message" role="alert">
+              {productsError}
+            </p>
+          )}
+          {productsStatus === 'succeeded' && (
+            <ProductList products={products} onAdd={(id) => dispatch(addItem(id))} />
+          )}
+        </div>
 
-      {productsStatus === 'succeeded' && (
-        <ProductList products={products} onAdd={(id) => dispatch(addItem(id))} />
-      )}
-
-      <CartSummary
-        items={cartDetails}
-        itemCount={cartItemCount}
-        total={cartTotal}
-        onQuantityChange={(id, quantity) => dispatch(setQuantity({ id, quantity }))}
-        onRemove={(id) => dispatch(removeItem(id))}
-      />
-    </main>
+        <CartSummary
+          items={cartDetails}
+          itemCount={cartItemCount}
+          total={cartTotal}
+          onQuantityChange={(id, quantity) => dispatch(setQuantity({ id, quantity }))}
+          onRemove={(id) => dispatch(removeItem(id))}
+        />
+      </main>
+    </div>
   );
 }

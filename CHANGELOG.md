@@ -15,3 +15,11 @@
 - **Decision & justification:** The student chose separate Redux slices and cart entries containing only product IDs with quantities, avoiding duplicated product data and deriving item details and totals through selectors.
 - **Concepts explained:** A cart item needs no copy of name or price because the product slice remains the source of truth; createSelector can derive details and totals; focused selectors let components subscribe only to the state they use.
 - **TODO:** Add persistence, routing, theme Context, broader unit coverage, and Playwright journeys in later features.
+
+## 2026-12-25 — Mini-shop layout
+
+- **Did:** Designed the Mini-shop shell as a balanced product grid with a right-side cart column and added the layout stylesheet.
+- **Options considered:** Two-column catalog/sidebar, header with cart drawer, or catalog-only with cart strip. Card density choices were compact, balanced, or large.
+- **Decision & justification:** The student chose a two-column catalog and sidebar layout with balanced cards because it fits the task and keeps the cart visible while browsing.
+- **Concepts explained:** A sticky desktop aside keeps the cart summary visible without changing Redux state; responsive CSS moves the cart below the catalog on smaller screens.
+- **TODO:** Add navigation persistence and theme controls in their corresponding feature steps.
