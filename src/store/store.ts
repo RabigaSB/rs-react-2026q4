@@ -1,8 +1,13 @@
 import { configureStore } from '@reduxjs/toolkit';
+import cartReducer from './cartSlice';
+import productsReducer from './productsSlice';
 
 export function createAppStore() {
   return configureStore({
-    reducer: {},
+    reducer: {
+      products: productsReducer,
+      cart: cartReducer,
+    },
   });
 }
 
